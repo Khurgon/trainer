@@ -259,7 +259,7 @@ svg{width:100%;height:auto;display:block}
 
 <script>
 const PACK = 10;
-const VERSION = '2.9 · 2026.12.05.';
+const VERSION = '2.10 · 2026.12.05.';
 const capN = () => (db && db.cfg && db.cfg.cap) || 3;
 const TAGS = ['mell','hát','bicepsz','tricepsz','váll','láb','fenék','has','core','kardió','egyéb'];
 const DOW = ['Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat','Vasárnap'];
@@ -966,6 +966,8 @@ function setupPriceError(){
   if(days!==null && days>730) return 'Az érvényesség legfeljebb 730 nap lehet.';
   return '';
 }
+/* the wizard previews a colour at once: it is stored and applied like in settings */
+function setupColor(k){ if(!PAL[k]) return; ui.color = db.cfg.brand.color = k; save(); applyBrand(); }
 function finishSetup(){
   const b = db.cfg.brand;
   b.name = String(ui.name||'').trim().slice(0,40); b.sub = String(ui.sub||'').trim().slice(0,60); if(PAL[ui.color]) b.color = ui.color;
@@ -1652,7 +1654,7 @@ document.addEventListener('click', e => {
   else if(a==='delsess'){ const sid = ui.id, c = cur(); ui = null; undoable('Edzés törölve', () => { c.sessions = c.sessions.filter(x=>x.id!==sid); }); }
   else if(a==='close'){ ui=null; render(); }
   else if(a==='export'){ exportFile(); }
-  else if(a==='swcolor'){ readSetupForm(); if(PAL[b.dataset.k]) ui.color = b.dataset.k; renderModal(); }
+  else if(a==='swcolor'){ readSetupForm(); setupColor(b.dataset.k); renderModal(); }
   else if(a==='setupnext'){ readSetupForm(); if(ui.step===2){ const e = setupPriceError(); if(e) return bad(e); } ui.step++; renderModal(); }
   else if(a==='setupback'){ readSetupForm(); ui.step--; renderModal(); }
   else if(a==='setupskip'){ db.cfg.setupDone = true; save(); ui = null; render(); }
