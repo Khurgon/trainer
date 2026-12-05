@@ -1,0 +1,2044 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Edzőnapló">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Edzőnapló</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#161616;--mut:#6b6b6b;--acc:#d11a24;--acc2:#fde8e8;--onacc:#fff;--full:#161616;--onfull:#fff;--off:#9a3412;--offbg:#ffedd5;--ok:#166534;--okbg:#dcfce7;--brand:#d11a24;--warn:#854d0e;--warnbg:#fef3c7;--line:#e6e6e6;--danger:#c81e1e;--oth:#1d4ed8;--othbg:#dbeafe;--redbg:#fde8e8;--bad:#b91c1c;--badbg:#fee2e2}
+:root.dk{--bg:#0e0e0e;--card:#1a1a1a;--ink:#f0f0f0;--mut:#9a9a9a;--acc:#e5333d;--acc2:#3a1518;--onacc:#fff;--full:#ececec;--onfull:#111;--off:#fb923c;--offbg:#3a2210;--ok:#4ade80;--okbg:#12301d;--brand:#ff4d57;--warn:#fbbf24;--warnbg:#3a2e0b;--line:#2c2c2c;--danger:#f87171;--oth:#93c5fd;--othbg:#172554;--redbg:#3b1212;--bad:#fca5a5;--badbg:#3b1212}
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-pill:999px;--ctl-h:48px;--fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:20px;--fs-xl:24px;--fs-2xl:32px;--dur-1:100ms;--dur-2:150ms;--dur-3:220ms;--dur-4:320ms;--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.55,0,1,.45);--sh-pop:0 12px 32px rgba(0,0,0,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding:88px 0 160px}
+body{margin:0;background:var(--bgfill,var(--bg));background-attachment:fixed;color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;background:var(--hdbg,#000);color:var(--hdtx,#fff);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid var(--hdline,transparent);padding:calc(12px + env(safe-area-inset-top)) max(16px,calc((100% - 528px)/2)) 12px;display:flex;align-items:center;gap:12px;z-index:5}
+header .icon{background:var(--hdbtn,#1c1c1c);color:inherit;border-color:var(--hdbtnbd,rgba(255,255,255,.22))}
+.logo{flex:1;display:flex;align-items:center;gap:12px;min-width:0;color:inherit}
+.logo img{width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:8px}
+.logo .lt{min-width:0}
+.logo .ln{font:italic 900 23px/1 Georgia,"Times New Roman",serif;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo small{display:block;font:500 var(--fs-sm)/1.25 -apple-system,system-ui,sans-serif;color:var(--hdacc,#ef3340);margin:2px 0 0;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.pal{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 8px 8px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:left;font-size:14px;font-weight:600}
+.pal .pv{flex:0 0 38px;height:46px;border-radius:8px;border:1px solid;position:relative;overflow:hidden;display:block}
+.pv b,.pv u,.pv em,.pv q,.pv s{position:absolute;display:block;text-decoration:none}
+.pv b{left:0;right:0;top:0;height:9px}.pv u{left:4px;right:4px;top:12px;height:12px;border:1px solid;border-radius:4px}
+.pv s{left:2px;top:2px;width:12px;height:6px;border-radius:4px}.pv em{left:4px;right:4px;top:27px;height:7px;border-radius:4px}
+.pv q{left:0;right:0;bottom:0;height:7px}.pv q::before,.pv q::after{content:none}
+.pal span{min-width:0;line-height:1.2;hyphens:auto}
+.pal.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.filebtn{display:inline-flex;align-items:center;position:relative;margin:8px 0 0;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;padding:0;cursor:pointer}
+.brlogo{display:flex;align-items:center;gap:12px;margin-top:8px}
+.brlogo img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#000}
+.ptl{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.3px;margin:var(--sp-1) 0 var(--sp-3);color:var(--head,var(--ink))}
+header h1{font-size:20px;margin:0;flex:1}
+main{overflow-x:clip;padding:var(--sp-3) var(--sp-4);max-width:560px;margin:0 auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform var(--dur-2) var(--ease-out),background-color var(--dur-2) ease-out,color var(--dur-2) ease-out}
+a{color:var(--link,var(--acc))}
+button:not(:disabled):active{transform:scale(.97);transition-duration:var(--dur-1)}
+.card{transition:transform var(--dur-2) var(--ease-out)}
+.card:has(>.client:active){transform:scale(.98);transition-duration:var(--dur-1)}
+.client:not(:disabled):active{transform:none}
+.sess:not(:disabled):active,.payrow:not(:disabled):active,.sech:not(:disabled):active{transform:none;background-color:var(--acc2)}
+/* motion: overlays animate only when they open or close, pages only when the place changes (never on a plain re-render) */
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes sheet-in{from{transform:translateY(100%)}}
+@keyframes sheet-out{to{transform:translateY(100%)}}
+@keyframes pop-in{from{opacity:0;transform:scale(.94)}}
+@keyframes pop-out{to{opacity:0;transform:scale(.97)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes from-r{from{opacity:0;transform:translateX(28px)}}
+@keyframes from-l{from{opacity:0;transform:translateX(-28px)}}
+@keyframes draw{from{stroke-dashoffset:24}}
+.modal.in{animation:fade-in var(--dur-3) var(--ease-out)}
+.modal.in>.sheet{animation:sheet-in var(--dur-4) var(--ease-out)}
+.modal.pop.in>.sheet{animation:pop-in var(--dur-3) var(--ease-out)}
+.modal.out{animation:fade-out var(--dur-3) var(--ease-in) forwards;pointer-events:none}
+.modal.out>.sheet{animation:sheet-out var(--dur-3) var(--ease-in) forwards}
+.modal.pop.out>.sheet{animation:pop-out var(--dur-2) var(--ease-in) forwards}
+.sheet.swap>*{animation:rise var(--dur-3) var(--ease-out) both}
+main.go-r>*{animation:from-r var(--dur-3) var(--ease-out) both}
+main.go-l>*{animation:from-l var(--dur-3) var(--ease-out) both}
+main[class*=go-]>:nth-child(2){animation-delay:40ms}main[class*=go-]>:nth-child(3){animation-delay:80ms}main[class*=go-]>:nth-child(4){animation-delay:120ms}main[class*=go-]>:nth-child(5){animation-delay:160ms}main[class*=go-]>:nth-child(6){animation-delay:200ms}main[class*=go-]>:nth-child(n+7){animation-delay:240ms}
+.toast{position:fixed;left:var(--sp-4);right:var(--sp-4);bottom:calc(144px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;display:flex;align-items:center;gap:var(--sp-3);min-height:52px;padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);border-radius:var(--r-lg);background:var(--ink);color:var(--bg);box-shadow:var(--sh-pop);z-index:30;font-size:var(--fs-md);font-weight:600;animation:rise var(--dur-3) var(--ease-out)}
+.toast.out{animation:fade-out var(--dur-2) var(--ease-in) forwards}
+.toast svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.toast svg path{stroke-dasharray:24;animation:draw var(--dur-4) var(--ease-out) 80ms both}
+.toast span{flex:1}
+.toast button{min-height:44px;padding:0 var(--sp-3);border-radius:var(--r-md);color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.ferr{margin:var(--sp-2) 0 0;color:var(--danger);font-size:var(--fs-sm);font-weight:600;animation:rise var(--dur-3) var(--ease-out)}
+[aria-invalid=true]{border-color:var(--danger)!important;box-shadow:0 0 0 1px var(--danger)}
+@media(prefers-reduced-motion:reduce){
+  button:not(:disabled):active,.card:has(>.client:active){transform:none}
+  .modal.in>.sheet,.modal.pop.in>.sheet,.sheet.swap>*,main[class*=go-]>*,.toast,.ferr{animation-name:fade-in;animation-delay:0s}
+  .modal.out>.sheet,.modal.pop.out>.sheet{animation-name:fade-out}
+  .toast svg path{animation:none}
+  .tabs .tpill{transition:none}
+}
+.steps{display:flex;gap:8px;margin:0 0 16px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--acc)}
+.todo{margin:8px 0 0;padding-left:24px}.todo li{margin:8px 0}
+.icon{font-size:var(--fs-sm);font-weight:600;min-height:44px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--card);border:1px solid var(--field,var(--line))}
+.card{background:var(--cardfill,var(--card));border:1px solid var(--cardbd,var(--line));box-shadow:var(--cardsh,none);border-radius:var(--r-lg);padding:var(--sp-4);margin-bottom:var(--sp-3)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1}
+.client{width:100%;text-align:left;display:block}
+.client .cname{display:block;font-size:16px;font-weight:700}
+.client .pills{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.idle{color:var(--warn);font-weight:700}
+.sub{color:var(--mut);font-size:var(--fs-sm)}
+.pill{display:inline-block;padding:var(--sp-1) 12px;border-radius:var(--r-pill);font-variant-numeric:tabular-nums;background:var(--okbg);color:var(--ok);font-weight:600;font-size:14px;white-space:nowrap}
+.pill.low{background:var(--warnbg);color:var(--warn)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.zero{background:var(--neutral,var(--acc2));color:var(--ink)}
+.pill.full{background:var(--full);color:var(--onfull)}
+.big{width:100%;min-height:56px;padding:var(--sp-4);border-radius:var(--r-lg);background:var(--accfill,var(--acc));box-shadow:var(--accsh,none);color:var(--onacc);font-size:16px;font-weight:700}
+.fab{position:fixed;left:var(--sp-4);right:var(--sp-4);bottom:calc(76px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--tabbg,var(--card));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabs .tpill{position:absolute;left:0;top:0;width:25%;height:64px;pointer-events:none;transition:transform var(--dur-4) var(--ease-out)}
+.tabs .tpill::before{content:"";position:absolute;inset:6px 6px;border-radius:var(--r-md);background:var(--tabpill,var(--acc2))}
+.tabs button{position:relative;flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.01em;color:var(--tabtx,var(--mut))}
+.tabs button.on{color:var(--tabon,var(--brand))}
+.tabs svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chev{color:var(--mut);font-weight:400;padding-left:var(--sp-1)}
+.empty .ei{display:block;width:40px;height:40px;margin:0 auto var(--sp-3);fill:none;stroke:var(--link,var(--acc));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.empty .big,.empty .icon{margin-top:var(--sp-4)}
+.stepn{font-size:var(--fs-xs);font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:0 0 var(--sp-2)}
+h1,h2,.ptl{text-wrap:balance}
+.cg-c,.sess .w,.stat b{font-variant-numeric:tabular-nums}
+@media(hover:hover){
+  .card:has(>.client:hover){transform:translateY(-2px)}
+  .icon:hover,.chip:not(.on):hover,.mini:not(.ok):hover,.btns button:not(.ok):not(.dang):hover,.dlgopts button:not(.ok):hover{background:var(--acc2)}
+  .sess:hover,.payrow:hover,.slotrow:hover{filter:brightness(.98)}
+}
+@media(min-width:600px){.tabs{padding-inline:calc((100% - 560px)/2)}.tabs .tpill{left:calc((100% - 560px)/2);width:140px}}
+:focus-visible{outline:3px solid var(--link,var(--acc));outline-offset:2px}
+.grp{margin:var(--sp-4) 0 var(--sp-1);color:var(--head,var(--mut));font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sess{width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+.sess .d{font-variant-numeric:tabular-nums;font-weight:700;min-width:88px}
+.sess .t{flex:1}
+.sess .w{color:var(--link,var(--acc));font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:12px var(--sp-4);border-radius:var(--r-pill);border:1px solid var(--field,var(--line));background:var(--card);font-size:var(--fs-md)}
+.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:20}
+.modal.pop{align-items:center;padding:var(--sp-5) var(--sp-4)}
+.sheet{background:var(--bg);width:100%;max-height:92vh;overflow:auto;overscroll-behavior:contain;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:var(--sp-5) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;box-shadow:var(--sh-pop)}
+.sheet:focus{outline:0}
+.pop .sheet{border-radius:var(--r-xl);max-width:420px;padding:var(--sp-5)}
+.sheet h2{margin:0 0 var(--sp-3);font-size:var(--fs-lg)}
+label{display:block;font-size:var(--fs-sm);color:var(--mut);margin:var(--sp-4) 0 var(--sp-2);font-weight:600}
+input,textarea,select{accent-color:var(--acc);width:100%;min-height:var(--ctl-h);font:inherit;font-size:var(--fs-md);color:var(--ink);background:var(--card);border:1px solid var(--field,var(--line));border-radius:var(--r-md);padding:var(--sp-3);transition:border-color var(--dur-2) ease-out,box-shadow var(--dur-2) ease-out}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--link,var(--acc));box-shadow:0 0 0 3px color-mix(in srgb,var(--link,var(--acc)) 30%,transparent)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
+.btns button{flex:1 1 auto;min-height:var(--ctl-h);padding:var(--sp-3);border-radius:var(--r-md);font-weight:700;border:1px solid var(--field,var(--line));background:var(--card)}
+.btns .ok{background:var(--accfill,var(--acc));box-shadow:var(--accsh,none);color:var(--onacc);border-color:transparent}
+.btns .del{color:var(--danger);border-color:var(--danger);flex:0 0 auto}
+.btns .dang{background:var(--danger);color:var(--card);border-color:transparent}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:40px 12px}
+svg{width:100%;height:auto;display:block}
+.day{margin:16px 0 8px;font-weight:700}
+.day.today{color:var(--link,var(--acc))}
+.slotrow{width:100%;min-height:52px;text-align:left;display:flex;align-items:center;gap:var(--sp-3);background:var(--cardfill,var(--card));border:1px solid var(--cardbd,var(--line));box-shadow:var(--cardsh,none);border-radius:var(--r-md);padding:var(--sp-3);margin-bottom:var(--sp-2)}
+.slotrow .tm{font-weight:700;font-variant-numeric:tabular-nums;min-width:46px}
+.slotrow .nm{flex:1;font-size:14px}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mini{padding:8px 12px;border-radius:12px;min-height:44px;border:1px solid var(--field,var(--line));background:var(--bg);font-size:14px;font-weight:600}
+.mini.ok{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.sheet .card{margin-bottom:8px}
+.hint{font-size:var(--fs-sm);color:var(--mut);margin-top:var(--sp-2)}
+.hint.oth{color:var(--oth);font-weight:600}
+.icon:disabled{opacity:.3;cursor:default}
+.bignum{font-size:40px;line-height:1.1;font-weight:800;margin:var(--sp-1) 0 var(--sp-2);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.rrow{display:flex;gap:var(--sp-3);align-items:baseline;padding:var(--sp-3) 0;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.offbar{margin-bottom:12px}
+.offb{display:flex;width:100%;text-align:left;gap:8px;align-items:center;background:var(--offbg);color:var(--off);border:1px solid var(--off);border-radius:12px;padding:12px 12px;margin-bottom:8px;font-size:14px;font-weight:600}
+.offw{background:var(--offbg);color:var(--off);font-weight:600}
+.cg-h.off b,.cg-h.off span{color:var(--off)}
+.cg-h.off{box-shadow:inset 0 -3px 0 var(--off)}
+.cg-c.off{background:var(--offbg)!important;border-color:var(--off)!important;color:var(--off)!important}
+.cg-c.off .cnt{color:var(--off)!important}
+.chip.oth{border-color:var(--oth)}
+.chip.oth.on{background:var(--oth);border-color:var(--oth);color:#fff}
+.dk .chip.oth.on{color:#0b1a33}
+.sess.other{background:var(--othbg);border-radius:12px;padding-left:12px;padding-right:8px;margin:2px 0;border-bottom:0;box-shadow:inset 4px 0 0 var(--oth)}
+.sess.other .t b{color:var(--oth)}
+.stat .st i.oth{background:var(--oth)}
+.sortbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.sortbar .lbl{font-size:var(--fs-sm);color:var(--mut);margin-right:2px}
+.sortbar .chip{padding:12px 16px;font-size:14px;min-height:44px}
+.meta{margin-top:4px}
+.sbar{display:inline-flex;align-items:flex-end;gap:2px;height:14px;vertical-align:-2px}
+.sbar i{display:block;width:5px;border-radius:1.5px;background:var(--line)}
+.sbar i:nth-child(1){height:6px}.sbar i:nth-child(2){height:8px}.sbar i:nth-child(3){height:10px}.sbar i:nth-child(4){height:12px}.sbar i:nth-child(5){height:14px}
+.sbar i.on{background:var(--acc)}
+.datebtn{display:block;width:100%;min-height:var(--ctl-h);text-align:left;font:inherit;padding:var(--sp-3);border:1px solid var(--field,var(--line));border-radius:var(--r-md);background:var(--bg);color:inherit}
+.dpgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.dpgrid span{text-align:center;font-size:12px;opacity:.6}
+.dpd{min-height:44px;padding:var(--sp-2) 0;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit}
+.dpd.off{opacity:.25}
+:root{--pay:#6d28d9;--paybg:#ede9fe}
+:root.dk{--pay:#c4b5fd;--paybg:#2e1f55}
+.pill.pay{background:var(--paybg);color:var(--pay)}
+.tag.payt{border-color:var(--pay);color:var(--pay)}
+.paywarn{background:var(--paybg);color:var(--pay)}
+.payrow{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;padding:var(--sp-2) 0;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.payrow:last-child{border-bottom:0}
+.vb{margin-top:2px;font-size:12px;font-weight:800;border:1.5px solid var(--mut);border-radius:8px;padding:0 4px;line-height:13px;color:var(--ink);background:var(--card);font-style:normal}.dpd.sel{background:var(--acc);color:var(--onacc)}.dpd.tod{outline:1px solid var(--acc)}
+.dphead{display:flex;align-items:center;justify-content:space-between;gap:8px}.dphead b{font-size:16px}
+.stat{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:14px}
+.stat .sl{width:78px;flex:0 0 78px}
+.stat .st{flex:1;height:10px;background:var(--line);border-radius:4px;overflow:hidden}
+.stat .st i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.stat b{min-width:22px;text-align:right}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;font-size:14px;color:var(--ink);font-weight:600}
+.chk input{width:22px;height:22px;flex:0 0 22px;margin:0;padding:0}
+.tag{font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px;vertical-align:middle}
+.sess.lost{background:var(--warnbg);color:var(--warn);border-radius:12px;padding-left:8px;padding-right:8px;margin:2px 0;border-bottom:0}
+.cg-c .n.lost{color:var(--warn);font-weight:700}
+.cg{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
+.cg-h{text-align:center;font-size:12px;color:var(--mut);padding:4px 0;display:flex;flex-direction:column;line-height:1.3}
+.cg-h b{font-size:12px;color:var(--ink)}
+.cg-h.today b,.cg-h.today span{color:var(--link,var(--acc))}
+.cg-t{display:flex;flex-direction:column;justify-content:center;font-size:12px;line-height:1.25}
+.cg-t span{font-size:12px;color:var(--mut)}
+.cg-c{min-height:58px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:4px 1px;text-align:center;font-size:12px;line-height:1.3;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.cg-c .cnt{font-style:normal;font-weight:800;font-size:12px}
+.cg-c .n{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-c.zero{background:var(--bg);color:var(--mut)}
+.cg-c.some{background:var(--acc2)}
+.cg-c.some .cnt{color:var(--ink)}
+.cg-c.full{background:var(--full);color:var(--onfull);border-color:var(--full)}
+.cg-c.over{background:var(--warnbg);color:var(--warn)}
+.cg-c.tdy{box-shadow:inset 0 0 0 2.5px var(--link,var(--acc))}
+.cg-e{min-height:58px;border-radius:8px;background:var(--line);opacity:.3}
+.offbar{display:flex;align-items:center;gap:8px}
+.ibtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1.5px solid var(--ink);font:italic 700 17px Georgia,serif;display:flex;align-items:center;justify-content:center;margin-left:auto}
+.lgs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.lg .sw{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 4px;border-radius:4px;border:1px solid var(--line);font-size:12px;font-weight:800}
+.sech{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:0;font-weight:400}
+.sech .car{color:var(--mut);font-size:14px;width:14px}
+.grp.tg{display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer}
+.wgrid{display:grid;gap:8px}
+.wgrid .wh{text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+.wgrid .chip{min-height:44px;padding:8px 0;font-size:14px;text-align:center;border-radius:12px;width:100%}
+.dlgopts{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-5)}
+.dlgopts button{min-height:var(--ctl-h);padding:var(--sp-3);border-radius:var(--r-md);font-weight:700;border:1px solid var(--field,var(--line));background:var(--card);text-align:center}
+.dlgopts button.ok{background:var(--accfill,var(--acc));box-shadow:var(--accsh,none);color:var(--onacc);border-color:transparent}
+.dlgopts button.del{color:var(--danger);border-color:var(--danger)}
+.wch text{font-size:12px;fill:var(--mut)}
+.wch .gl{stroke:var(--line);stroke-width:1}
+.wch .yl{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.wch .tip rect{fill:var(--ink)}
+.wch .tip text{fill:var(--bg);font-size:12px;font-weight:700}
+.wch .hit{fill:transparent;cursor:pointer}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<div id="fabwrap"></div>
+<nav class="tabs" id="tabs" aria-label="Fő menü"></nav>
+<div id="modal"></div>
+<div id="dlg"></div>
+<div id="dp"></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+const PACK = 10;
+const VERSION = '2.9 · 2026.12.05.';
+const capN = () => (db && db.cfg && db.cfg.cap) || 3;
+const TAGS = ['mell','hát','bicepsz','tricepsz','váll','láb','fenék','has','core','kardió','egyéb'];
+const DOW = ['Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat','Vasárnap'];
+const DOWS = ['H','K','Sze','Cs','P','Szo','V'];
+const KEY = 'edzo-naplo-v1';
+/* választható színvilágok: [név, világos: kiemelő, halvány; sötét: kiemelő, halvány, márkaszín] */
+/* colour themes: [name, s0 darkest … s5 lightest]. themeVars() turns a ramp into the app's colour roles
+   (background, cards, lines, text, header, tab bar, headings, buttons, soft fills) for light and dark mode.
+   Keys are stored in backups: never rename one, only add. */
+const PAL = {
+  piros:   ['Vérvörös',       '#2b010b','#540012','#8f001a','#d4193c','#ff6b7a','#ffe7ea'],
+  kek:     ['Gleccser',       '#0a1f44','#0d3e7c','#1579e6','#5baff9','#b9deff','#eaf6ff'],
+  turkiz:  ['Lagúna',         '#062c30','#0b6b6e','#0fa3a8','#2ed4c7','#82ece4','#d9faf6'],
+  lila:    ['Ametiszt',       '#24103d','#4b1e7a','#7038a5','#a56de2','#d6b6f5','#f3e8ff'],
+  rozsa:   ['Neonrózsa',      '#21091d','#50113e','#8d1e68','#d63b9b','#f18bcb','#fbe0f1'],
+  grafit:  ['Krómvihar',      '#101316','#282d32','#505961','#858f99','#c1cad2','#f1f4f6'],
+  smaragd: ['Éjféli smaragd', '#071d16','#0e3b2e','#174d38','#2e7d5b','#5ebe97','#d6f7e8'],
+  arany:   ['Pezsgőarany',    '#2e1a05','#5c3311','#a66b2e','#d1a450','#f2d7a4','#fff5e1'],
+  narancs: ['Napkitörés',     '#241000','#542300','#914000','#d16a08','#ffb13b','#ffe7ae'],
+  lime:    ['Kiberlime',      '#0b1405','#1f3d0d','#4a7c0e','#8fd728','#c7f45b','#eafed6']
+};
+/* bottom tab bar: key, label, own inline icon (24×24 stroke paths) */
+const TABS = [
+  ['clients','Vendégek','<circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5v-.5a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3a5 5 0 0 1 2.5 4.4v.8"/>'],
+  ['cal','Naptár','<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
+  ['wait','Várólista','<circle cx="12" cy="12.5" r="8.5"/><path d="M12 8v4.5l3 2"/>'],
+  ['rev','Bevétel','<path d="M4 20.5V12M9.3 20.5V6M14.7 20.5v-6M20 20.5V9"/>']
+];
+/* light / dark mode: cfg.mode key and label; 'auto' follows the phone */
+const MODES = [['auto','Rendszer szerint'],['light','Világos'],['dark','Sötét']];
+const BRAND_DEF = 'Edzőnapló';
+const LOGO_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/]+=*$/;
+let updRaw = null;       // frissítés előtti nyers adat (verzióváltáskor)
+let db = load();
+let tab = 'clients';    // 'clients' | 'cal'
+let view = 'list';      // 'list' | 'settings' | client id
+let ui = null;          // modal state
+let revMonth = null;    // a bevétel nézet hónapja (YYYY-MM)
+let payOnly = false;
+let idleOnly = false;
+let calWeek = null;     // a megjelenített hét hétfője (ISO)
+let openSec = {};       // vendéglapon a lenyitott/csukott részek (megnyitáskor alapállapot)
+const secOpen = (k,def) => (k in openSec) ? openSec[k] : def;
+function secCard(k, title, right, body, def){
+  const o = secOpen(k, def);
+  return `<div class="card"><button class="sech" data-a="sec" data-k="${k}" data-def="${def?1:0}" aria-expanded="${o}"><span class="car">${o?'▾':'▸'}</span><span class="sub grow">${title}</span>${right||''}</button>${o ? `<div style="margin-top:8px">${body}</div>` : ''}</div>`;
+}
+
+/* külső (importált) adat megtisztítása: azonosítók, dátumok, számok, címkék */
+function sanitize(d){
+  const rid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const _ID = v => String(v ?? '').replace(/[^\w-]/g,'').slice(0,40);
+  const _DT = v => typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const _NUM = v => (typeof v==='number' && isFinite(v)) ? v : null;
+  const _STR = (v,n) => String(v ?? '').slice(0,n);
+  const arr = k => { d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x==='object') : []; };
+  ['clients','slots','members','skips','extras','offs','prices'].forEach(arr);
+  d.clients = d.clients.filter(c => _ID(c.id));
+  d.clients.forEach(c => {
+    c.id = _ID(c.id); c.name = _STR(c.name,100);
+    c.type = ['pack','trial','few'].includes(c.type) ? c.type : 'pack';
+    ['size','lastEnd'].forEach(k => { if(c[k]!=null){ const n = _NUM(c[k]); if(n==null) delete c[k]; else c[k] = Math.max(0,Math.min(1000,Math.round(n))); } });
+    if(c.strength!=null){ const n = Math.round(_NUM(c.strength)||0); if(n>=1&&n<=5) c.strength=n; else delete c.strength; }
+    c.last = !!c.last;
+    c.sessions = (Array.isArray(c.sessions) ? c.sessions : []).filter(x => x && typeof x==='object' && _DT(x.date));
+    c.sessions.forEach(x => {
+      x.id = _ID(x.id) || (Date.now().toString(36)+Math.random().toString(36).slice(2,7)); if(x.ref!=null) x.ref = String(x.ref).replace(/[^\w|-]/g,'').slice(0,120);
+      x.tags = (Array.isArray(x.tags) ? x.tags : []).filter(t => TAGS.includes(t));
+      x.weight = _NUM(x.weight); x.note = _STR(x.note,2000);
+      if(x.val!=null){ x.val = _NUM(x.val); if(x.val==null) delete x.val; }
+    });
+  });
+  d.slots = d.slots.filter(x => _ID(x.id) && /^\d{2}:\d{2}$/.test(x.time) && x.dow>=1 && x.dow<=7);
+  d.slots.forEach(x => { x.id=_ID(x.id); x.dow=Math.round(x.dow); x.dur=_NUM(x.dur)||60;
+    ['from','to'].forEach(k => { if(!_DT(x[k])) delete x[k]; });
+    if(Array.isArray(x.no)){ x.no = x.no.filter(_DT); if(!x.no.length) delete x.no; } else delete x.no; });
+  d.members = d.members.filter(x => _ID(x.id) && _ID(x.slotId) && _ID(x.clientId) && _DT(x.from) && (x.to==null || _DT(x.to)));
+  d.members.forEach(x => { x.id=_ID(x.id); x.slotId=_ID(x.slotId); x.clientId=_ID(x.clientId); });
+  [d.skips,d.extras].forEach((a,i) => { const k = i?'extras':'skips'; d[k] = a.filter(x => _ID(x.slotId) && _ID(x.clientId) && _DT(x.date)); d[k].forEach(x => { x.slotId=_ID(x.slotId); x.clientId=_ID(x.clientId); if(x.id!=null) x.id=_ID(x.id); }); });
+  d.offs = d.offs.filter(x => _DT(x.from) && _DT(x.to));
+  d.offs.forEach(x => { x.id = _ID(x.id) || (Date.now().toString(36)+Math.random().toString(36).slice(2,7)); x.note = _STR(x.note,500);
+    const TM = v => typeof v==='string' && /^\d{2}:\d{2}$/.test(v);
+    if(!(TM(x.t1) && TM(x.t2) && x.t1 < x.t2)){ delete x.t1; delete x.t2; } });
+  d.prices = d.prices.filter(x => _DT(x.from) && _NUM(x.pack)!=null && _NUM(x.single)!=null);
+  d.prices.forEach(x => { const n = Math.round(_NUM(x.size)||0); if(n>=1 && n<=100) x.size = n; else delete x.size; });
+  d.cfg = (d.cfg && typeof d.cfg==='object') ? d.cfg : {};
+  const br = (d.cfg.brand && typeof d.cfg.brand==='object') ? d.cfg.brand : {};
+  d.cfg = {cap: Math.max(1,Math.min(12,Math.round(_NUM(d.cfg.cap)||3))), bkEvery: Math.max(5,Math.min(500,Math.round(_NUM(d.cfg.bkEvery)||50))), bkMonday: d.cfg.bkMonday!==false,
+    packDays: Math.max(0,Math.min(730,Math.round(_NUM(d.cfg.packDays)||0))), idleDays: Math.max(7,Math.min(180,Math.round(_NUM(d.cfg.idleDays)||21))),
+    setupDone: d.cfg.setupDone===true || d.clients.length>0, mode: MODES.some(m => m[0]===d.cfg.mode) ? d.cfg.mode : 'auto',
+    brand: {name:_STR(br.name,40).trim(), sub:_STR(br.sub,60).trim(), color: Object.prototype.hasOwnProperty.call(PAL, br.color) ? br.color : 'piros',
+      logo: (typeof br.logo==='string' && br.logo.length < 400000 && LOGO_RE.test(br.logo)) ? br.logo : ''}};
+  const METH = ['atutalas','keszpenz'];
+  d.clients.forEach(c => {
+    c.phone = _STR(c.phone,30).replace(/[^\d+\-()\/. ]/g,'').trim(); if(!c.phone) delete c.phone;
+    if(c.anon) c.anon = true; else delete c.anon;
+    c.pays = (Array.isArray(c.pays) ? c.pays : []).filter(p => p && typeof p==='object' && _DT(p.date) && Number.isInteger(p.pack) && p.pack>=0 && p.pack<1000 && METH.includes(p.method)).map(p => ({id:_ID(p.id)||rid(), pack:p.pack, date:p.date, method:p.method, ...(p.inv===true ? {inv:true} : {})}));
+    c.sessions.forEach(x => { if(x.paid && typeof x.paid==='object' && _DT(x.paid.date) && METH.includes(x.paid.method)) x.paid = {date:x.paid.date, method:x.paid.method, ...(x.paid.inv===true ? {inv:true} : {})}; else delete x.paid; });
+  });
+  const _ids = a => (Array.isArray(a) ? a : []).map(_ID).filter(x => x && d.slots.some(sl => sl.id===x));
+  d.wait = (Array.isArray(d.wait) ? d.wait : []).filter(w => w && typeof w==='object' && _ID(w.clientId))
+    .map(w => ({id:_ID(w.id)||rid(), clientId:_ID(w.clientId), fix:_ids(w.fix), flex:_ids(w.flex), note:_STR(w.note,300), ts:_DT(w.ts) ? w.ts : '2026-01-01'}))
+    .filter(w => d.clients.some(c => c.id===w.clientId && !c.anon) && (w.fix.length || w.flex.length));
+  /* régi hiba javítása: a naptári hivatkozásból (időpont|vendég|dátum) kikerült elválasztók visszaállítása */
+  d.clients.forEach(c => c.sessions.forEach(x => {
+    if(!x.ref || x.ref.includes('|')) return;
+    const dm = x.ref.match(/(\d{4}-\d{2}-\d{2})$/); if(!dm) return;
+    const head = x.ref.slice(0, x.ref.length-10), sl = d.slots.find(q => head===q.id+c.id);
+    if(sl) x.ref = sl.id+'|'+c.id+'|'+dm[1];
+  }));
+  d.calStart = _DT(d.calStart) ? d.calStart : null;
+  d.lastExport = _NUM(d.lastExport); d.bkSess = Math.max(0, Math.round(_NUM(d.bkSess)||0));
+  if(d.sort && typeof d.sort==='object'){ d.sort = {by:_STR(d.sort.by,20), dir: d.sort.dir==='desc'?'desc':'asc'}; } else delete d.sort;
+}
+function normalize(d){
+  d.clients = d.clients || []; d.slots = d.slots || []; d.members = d.members || [];
+  d.skips = d.skips || []; d.extras = d.extras || []; d.offs = d.offs || []; d.prices = d.prices || []; d.v = 2;
+  sanitize(d);
+  if(!d.calStart && d.slots.length){   /* régi adat: a naptár kezdőnapja a legkorábbi naptári dátum */
+    const t = new Date(), td = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+    const ds = [td, ...d.members.map(x=>x.from), ...d.extras.map(x=>x.date)];
+    d.clients.forEach(c => c.sessions.forEach(x => { if(x.ref) ds.push(x.date); }));
+    d.calStart = ds.sort()[0];
+  }
+  d.clients.forEach(c => {
+    if(c.type==='few'){ c.type='pack'; c.last=true; c.lastEnd=c.size || 3; }
+    if(c.type==='trial') delete c.size;
+  });
+  return d;
+}
+function load(){
+  try{ const r0 = localStorage.getItem(KEY), pv = localStorage.getItem(KEY+'-ver'); if(pv!==VERSION){ if(r0) updRaw = r0; localStorage.setItem(KEY+'-ver', VERSION); } }catch(e){}
+  try{ const r = localStorage.getItem(KEY); if(r){ const d = JSON.parse(r); if(d && Array.isArray(d.clients)) return normalize(d); } }catch(e){}
+  return normalize({clients:[], lastExport:null});
+}
+function save(){ if(db.wait) cleanWait(); try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ note('Mentési hiba: a tárhely nem elérhető. Készíts mentést fájlba, és ne zárd be az appot.'); } setTimeout(checkBackup,0); }
+/* biztonsági mentés: esedékes, ha hétfő óta nem volt, vagy 50+ új edzés van az utolsó mentés óta */
+const sessTotal = () => db.clients.reduce((a,c)=>a+c.sessions.length,0);
+const sinceBackup = () => Math.max(0, sessTotal() - (db.bkSess||0));
+function lastMonday(){ const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return d.getTime(); }
+function backupDue(){
+  if(!db.clients.length) return null;
+  if(!db.lastExport) return 'never';
+  if(db.cfg.bkMonday && db.lastExport < lastMonday()) return 'week';
+  if(sinceBackup() >= db.cfg.bkEvery) return 'count';
+  return null;
+}
+const bkMsg = r => r==='count' ? `${sinceBackup()} új edzés van az utolsó mentés óta.` : r==='never' ? 'Még nem volt mentés fájlba.' : 'Ezen a héten még nem volt mentés.';
+let bkAsked = '';
+function checkBackup(){
+  const r = backupDue(); if(!r || dlg || ui) return;
+  const key = today()+'|'+r+'|'+Math.floor(sinceBackup()/db.cfg.bkEvery);
+  if(bkAsked===key) return; bkAsked = key;
+  ask(bkMsg(r)+' Mented most? (Megosztás menü: Mail, Drive vagy Fájlok.)', () => exportFile(), null, {label:'Mentés most'});
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') checkBackup(); });
+/* saját párbeszédablak (a böngésző alert/confirm nem megbízható) */
+let dlg = null;
+function showDlg(){
+  const d = document.getElementById('dlg');
+  paintLayer(d, dlg ? 'd' : '', () => { d.innerHTML = dlg ? dlgHtml() : ''; });
+  syncHistory();
+}
+function dlgHtml(){
+  return `<div class="modal pop" style="z-index:40"><div class="sheet">
+    ${dlg.html ? `<div>${dlg.html}</div>` : `<p style="margin:0 0 4px;font-size:16px">${esc(dlg.msg)}</p>`}
+    ${dlg.check ? `<label class="chk"><input type="checkbox" id="dlg-chk"><span>${esc(dlg.check)}</span></label>` : ''}
+    ${dlg.opts ? `<div class="dlgopts">${dlg.opts.map((o,i) => `<button class="${o.ok?'ok':o.cls||''}" data-a="dlgopt" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`
+      : `<div class="btns">${dlg.yes ? `<button data-a="dlgno">Mégse</button><button class="${dlg.act && dlg.act.danger ? 'dang' : 'ok'}" data-a="dlgyes">${esc(dlg.act ? dlg.act.label : 'Igen')}</button>` : `<button class="ok" data-a="dlgno">${dlg.html ? 'Bezárás' : 'Rendben'}</button>`}</div>`}</div></div>`;
+}
+const archMax = () => addDays(db.calStart || today(), -1);   /* kézzel rögzíthető utolsó nap */
+const DAYN = ['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+const dayLabel = v => `${md(v)} · ${DAYN[parse(v).getDay()]}`;   /* date echoed with its weekday, to avoid mix-ups */
+const dateField = (id,v,max) => `<input type="hidden" id="${id}" value="${v}"><button type="button" class="datebtn" id="${id}-btn" data-a="pickdate" data-for="${id}"${max ? ` data-max="${max}"` : ''}>${v ? dayLabel(v) : 'Válassz dátumot'}</button>`;
+let dp = null;
+function renderDp(){
+  const d = document.getElementById('dp');
+  paintLayer(d, dp ? 'p' : '', () => { d.innerHTML = dp ? dpHtml() : ''; });
+  syncHistory();
+}
+function dpHtml(){
+  const [y,m] = dp.ym.split('-').map(Number);
+  const mx = dp.max || '9999-12-31';
+  const first = new Date(y,m-1,1), off = (first.getDay()+6)%7, n = new Date(y,m,0).getDate(), t = today();
+  let cells = '<span>h</span><span>k</span><span>sze</span><span>cs</span><span>p</span><span>szo</span><span>v</span>'+'<span></span>'.repeat(off);
+  for(let i=1;i<=n;i++){ const ds = dp.ym+'-'+pad(i); cells += ds>mx ? `<button type="button" class="dpd off" disabled>${i}</button>` : `<button type="button" class="dpd${ds===dp.sel?' sel':''}${ds===t?' tod':''}" data-a="dppick" data-d="${ds}">${i}</button>`; }
+  return `<div class="modal pop" style="z-index:45"><div class="sheet">
+    <div class="dphead"><button class="icon" data-a="dpnav" data-n="-1" aria-label="Előző hónap">‹</button><b>${y}. ${MONTHS_HU[m-1]}</b><button class="icon" data-a="dpnav" data-n="1" aria-label="Következő hónap">›</button></div>
+    <div class="dpgrid">${cells}</div>
+    <div class="btns">${addDays(t,-1)<=mx ? `<button data-a="dpset" data-d="${addDays(t,-1)}">Tegnap</button>` : ''}${t<=mx ? `<button data-a="dpset" data-d="${t}">Ma</button>` : ''}<button data-a="dpclose">Bezárás</button></div></div></div>`;
+}
+const MONTHS_HU = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+function setDate(id,v){
+  const h = document.getElementById(id), b = document.getElementById(id+'-btn');
+  if(h) h.value = v; if(b) b.textContent = dayLabel(v);
+  if(id==='f-from'){ const t = document.getElementById('f-to'); if(t && (!t.value || t.value < v)) setDate('f-to',v); }
+}
+function note(msg){ dlg = {msg, yes:null}; showDlg(); }
+function info(html){ dlg = {html, yes:null}; showDlg(); }
+function choose(msg, opts){ dlg = {msg, opts}; showDlg(); }
+function ask(msg, yes, check, act){ dlg = {msg, yes, check: check || null, act: act || null}; showDlg(); }   /* act: {label, danger} names the confirmed action */
+/* overlays (#modal, #dlg, #dp): paint, then animate only on open / close / switch, keep focus and scroll */
+let tapSel = '';
+const selOf = e => { if(!e || !e.getAttribute || e===document.body) return ''; if(e.id) return '#'+e.id;
+  return e.attributes ? [...e.attributes].filter(x => x.name.startsWith('data-')).map(x => `[${x.name}="${x.value.replace(/["\\]/g,'\\$&')}"]`).join('') : ''; };
+const focusSel = () => selOf(document.activeElement);
+function refocus(sel){ if(!sel) return; let e = null; try{ e = document.querySelector(sel); }catch(_){} if(e && e.focus) e.focus({preventScroll:true}); }
+function paintLayer(el, key, paint){
+  const old = el.firstElementChild || null, prevKey = (el.dataset && el.dataset.k) || '', sel = focusSel();
+  const osh = old && old.querySelector && old.querySelector('.sheet'), st = osh && prevKey===key ? osh.scrollTop : 0;
+  paint();
+  if(el.dataset) el.dataset.k = key;
+  if(!el.querySelector) return;
+  const nw = el.firstElementChild, sh = nw && nw.querySelector('.sheet');
+  if(nw && !prevKey){ nw.classList.add('in'); el._ret = tapSel; el._dirty = false; }
+  else if(sh && prevKey!==key){ sh.classList.add('swap'); el._dirty = false; }
+  else if(nw) el._dirty = true;
+  if(sh){
+    a11y(sh);
+    sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.tabIndex = -1;
+    const h = sh.querySelector('h2'); if(h){ h.id = el.id+'-h'; sh.setAttribute('aria-labelledby', h.id); } else sh.setAttribute('aria-label', (sh.textContent||'').trim().slice(0,80));
+    if(st) sh.scrollTop = st;
+    if(prevKey!==key) sh.focus({preventScroll:true}); else refocus(sel);
+  }
+  if(!nw && old && prevKey){ ghost(old); refocus(el._ret); }
+}
+function ghost(node){   /* the closed overlay plays its exit on a detached copy, so the app is usable at once */
+  node.classList.remove('in'); node.classList.add('out'); node.setAttribute('aria-hidden','true');
+  node.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  document.body.appendChild(node); setTimeout(() => node.remove(), 260);
+}
+/* accessibility pass after each paint: labels point at their field, toggle chips say whether they are on */
+function a11y(root){
+  if(!root || !root.querySelectorAll) return;
+  root.querySelectorAll('label:not([for])').forEach(l => { if(l.querySelector('input')) return; const f = l.nextElementSibling;
+    if(f && f.id && /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(f.tagName)){ if(f.tagName==='BUTTON') f.setAttribute('aria-describedby', l.id || (l.id = f.id+'-l')); else l.htmlFor = f.id; }
+    else if(f && f.tagName==='INPUT' && f.type==='hidden'){ const btn = document.getElementById(f.id+'-btn'); if(btn){ l.id = f.id+'-l'; btn.setAttribute('aria-labelledby', l.id+' '+btn.id); } } });
+  root.querySelectorAll('button.chip:not([role]),button.mini.ok,button.mini:not([role])').forEach(b => { if(/^(str|ctype|tag|dtag|spay|dpay|paym|sort|payfilter|idlefilter|rday|wfix|wflex|wsel)$/.test(b.dataset.a||'')) b.setAttribute('aria-pressed', b.classList.contains('on') || b.classList.contains('ok')); });
+}
+const topLayer = () => ['dp','dlg','modal'].map(id => document.getElementById(id)).find(el => el && el.firstElementChild) || null;
+function dismiss(layer, byBackdrop){   /* Esc or backdrop tap = the overlay's own safe cancel */
+  if(byBackdrop && layer.id==='modal' && layer._dirty) return;
+  const c = layer.querySelector('[data-a="dpclose"],[data-a="dlgno"],[data-a="dcancel"],[data-a="close"]');
+  if(c) c.click(); else if(layer.id==='dlg'){ dlg = null; showDlg(); }
+}
+/* short confirmation at the bottom; with an undo button for reversible deletions */
+let toastT = null, toastUndo = null;
+function toast(msg, undo){
+  const t = document.getElementById('toast');
+  clearTimeout(toastT); toastUndo = undo || null;
+  t.innerHTML = `<div class="toast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(msg)}</span>${undo ? '<button data-a="undo">Visszavonás</button>' : ''}</div>`;
+  toastT = setTimeout(hideToast, undo ? 6000 : 2400);
+}
+function hideToast(){
+  clearTimeout(toastT); toastUndo = null;
+  const t = document.getElementById('toast'), n = t.firstElementChild;
+  if(!n || !n.classList){ t.innerHTML = ''; return; }
+  n.classList.add('out'); setTimeout(() => { if(t.firstElementChild===n) t.innerHTML = ''; }, 160);
+}
+/* form error: shown under the field (or above the buttons), input kept; outside a form it falls back to a dialog */
+function bad(msg, fid){
+  const m = document.getElementById('modal'), sh = m.querySelector && m.querySelector('.sheet');
+  if(!sh) return note(msg);
+  clearErr();
+  const f = fid ? document.getElementById(fid) : null, e = document.createElement('p');
+  e.className = 'ferr'; e.id = 'ferr'; e.setAttribute('role','alert'); e.textContent = msg;
+  if(f){ f.setAttribute('aria-invalid','true'); f.setAttribute('aria-describedby','ferr'); f.after(e); f.focus({preventScroll:true}); }
+  else { const bt = sh.querySelector('.btns'); if(bt) bt.before(e); else sh.append(e); }
+  (f || e).scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function clearErr(){
+  if(!document.querySelectorAll) return;
+  document.querySelectorAll('.ferr').forEach(n => n.remove());
+  document.querySelectorAll('[aria-invalid]').forEach(n => { n.removeAttribute('aria-invalid'); n.removeAttribute('aria-describedby'); });
+}
+/* page transition: previous place → new place ('tab|view|week or month') gives the slide direction */
+function navDir(a, b){
+  if(!a || !b || a===b) return '';
+  const [t1,v1,w1] = a.split('|'), [t2,v2,w2] = b.split('|');
+  if(t1!==t2){ const i = k => TABS.findIndex(t => t[0]===k); return i(t2) > i(t1) ? 'go-r' : 'go-l'; }
+  if(v1!==v2) return v2==='list' ? 'go-l' : 'go-r';
+  return w2 > w1 ? 'go-r' : 'go-l';
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => iso(new Date());
+const parse = s => new Date(s+'T12:00:00');
+/* colour maths (WCAG 2) and theme roles: pure, no DOM */
+const rgbOf = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const hexOf = a => '#'+a.map(v => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix = (a,b,t) => { const x = rgbOf(a), y = rgbOf(b); return hexOf(x.map((v,i) => v+(y[i]-v)*t)); };
+const lumOf = h => { const [r,g,b] = rgbOf(h).map(v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*r+0.7152*g+0.0722*b; };
+const contrast = (a,b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+/* darken (toward s0) or lighten (toward white) a colour until it reaches the ratio on its background */
+const fit = (c, bg, toward, ratio=4.6) => { for(let t=0; t<=1.001; t+=0.05){ const v = mix(c,toward,t); if(contrast(v,bg)>=ratio) return v; } return toward; };
+const rgbaOf = (h,a) => `rgb(${rgbOf(h).join(' ')} / ${a})`;
+/* keep a gradient end only if the label stays readable on it */
+const keepIf = (c, label, base) => contrast(label,c)>=4.6 ? c : base;
+/* Colour is light, not paint: near-white/near-black surfaces, the theme's shades as glows, rims, header, tab bar and the
+   one glossy primary button. Keys starting with _ are worst-case backgrounds for the contrast test, not CSS. */
+function themeVars(key, dark){
+  const p = PAL[key] || PAL.piros, [s0,s1,s2,s3,s4,s5] = p.slice(1), K = '#0b0b0f', W = '#ffffff';
+  if(!dark){
+    const bg = mix(W,s5,0.3), card = W, cardEnd = mix(W,s4,0.1);
+    /* light: deep accent with white label (mid step if white still reads on it); bars are white glass over the page */
+    const acc = contrast(W,s2)>=4.6 ? s2 : s1, onacc = W;
+    const hd = mix(bg,W,0.72), tab = hd, mut = fit(mix(s1,'#7a7a7a',0.55),cardEnd,s0);
+    return {bg, card, line:mix(s4,W,0.4), field:fit(mix(s3,W,0.2),cardEnd,s0,3.1), ink:s0,
+      mut, head:fit(s1,bg,s0), link:fit(acc,cardEnd,s0), danger:fit('#c81e1e',cardEnd,'#000000'),
+      acc, onacc, acc2:mix(s4,W,0.45), neutral:mix('#eef0f3',s4,0.08), brand:acc, full:s1, onfull:W,
+      accfill:`linear-gradient(180deg,${keepIf(mix(acc,W,0.14),onacc,acc)},${acc} 55%,${keepIf(mix(acc,s0,0.35),onacc,acc)})`,
+      accsh:`inset 0 1px 0 rgb(255 255 255 / .35),inset 0 -1px 0 rgb(0 0 0 / .18),0 10px 24px -10px ${rgbaOf(acc,0.75)}`,
+      bgfill:`radial-gradient(70% 40% at 0% 0%,${rgbaOf(s3,0.16)},transparent 70%),radial-gradient(60% 40% at 100% 100%,${rgbaOf(s4,0.2)},transparent 70%),${bg}`,
+      cardfill:`linear-gradient(180deg,${W} 50%,${cardEnd}) padding-box,linear-gradient(180deg,rgb(255 255 255 / .95),${rgbaOf(s4,0.7)}) border-box`,
+      cardbd:'transparent', cardsh:`0 1px 2px ${rgbaOf(s0,0.06)},0 12px 28px -14px ${rgbaOf(s0,0.25)}`,
+      hdbg:'rgb(255 255 255 / .72)', hdtx:s0, hdbtn:rgbaOf(s4,0.18), hdbtnbd:mix(s4,W,0.4), hdline:rgbaOf(s4,0.6), hdacc:fit(acc,hd,s0),
+      tabbg:'rgb(255 255 255 / .72)', tabtx:fit(mut,tab,s0), tabon:fit(acc,mix(s4,W,0.45),s0), tabpill:mix(s4,W,0.45),
+      meta:hd, _hd:hd, _tab:tab, _tabon:mix(s4,W,0.45), _cardEnd:cardEnd};
+  }
+  const base = mix(s0,'#000000',0.5), bg = mix(s0,'#000000',0.55), card = mix(s0,s1,0.6), cardEnd = mix(s0,'#000000',0.2);
+  const acc = [s3,s4].find(c => contrast(K,c)>=4.6) || s5, link = fit(acc,card,W);
+  const hd = mix(base,s3,0.22), tab = mix(base,s3,0.22);
+  return {bg, card, line:mix(s1,s2,0.25), field:fit(s2,card,W,3.1), ink:s5, mut:fit(mix(s4,'#a0a0a0',0.5),card,W), head:fit(s4,bg,W),
+    link, danger:fit('#f87171',card,W), acc, onacc:K, acc2:mix(s1,s2,0.25), neutral:mix(card,W,0.08), brand:acc, full:s4, onfull:s0,
+    accfill:`linear-gradient(180deg,${mix(acc,W,0.2)},${acc} 60%,${keepIf(mix(acc,s2,0.35),K,acc)})`,
+    accsh:`inset 0 1px 0 rgb(255 255 255 / .45),0 10px 26px -8px ${rgbaOf(s3,0.6)}`,
+    bgfill:`radial-gradient(70% 40% at 0% 0%,${rgbaOf(s2,0.22)},transparent 70%),radial-gradient(60% 40% at 100% 100%,${rgbaOf(s3,0.14)},transparent 70%),${bg}`,
+    cardfill:`linear-gradient(180deg,${card},${cardEnd}) padding-box,linear-gradient(180deg,rgb(255 255 255 / .28),${rgbaOf(s2,0.25)} 40%,${rgbaOf(s0,0.6)}) border-box`,
+    cardbd:'transparent', cardsh:'0 12px 28px -14px rgb(0 0 0 / .6)',
+    hdbg:`radial-gradient(80% 160% at 100% 0%,${rgbaOf(s3,0.22)},transparent 60%),${base}`, hdtx:W, hdbtn:'rgba(255,255,255,.10)', hdbtnbd:'rgba(255,255,255,.22)', hdline:'transparent', hdacc:fit(s4,hd,W),
+    tabbg:`radial-gradient(60% 200% at 50% 120%,${rgbaOf(s3,0.22)},transparent 70%),${base}`, tabtx:fit(mix(s4,base,0.4),tab,W), tabon:fit(s4,tab,W), tabpill:rgbaOf(s4,0.16),
+    meta:base, _hd:hd, _tab:tab, _tabon:tab, _cardEnd:cardEnd};
+}
+const themeCss = v => Object.keys(v).filter(k => k!=='meta' && k[0]!=='_').map(k => `--${k}:${v[k]}`).join(';');
+const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const dowOf = s => { const g = parse(s).getDay(); return g===0 ? 7 : g; };
+const mondayOf = s => addDays(s, 1-dowOf(s));
+const md = s => s.slice(0,4)+'.'+s.slice(5,7)+'.'+s.slice(8,10)+'.';
+const cname = id => { const c = db.clients.find(x=>x.id===id); return c ? c.name : '?'; };
+const sorted = c => [...c.sessions].sort((a,b)=> a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+const typeOf = c => c.type || 'pack';
+/* a bérlet alapmérete az aktuális árból jön (régi adatnál 10); egy edzés értéke = bérlet ára / alkalomszám */
+const packSize = () => { const pr = priceAt(today()) || db.prices[db.prices.length-1]; return (pr && pr.size) || PACK; };
+const perSession = pr => pr.pack/(pr.size || PACK);
+const sizeOf = c => typeOf(c)==='trial' ? 1 : (c.size || packSize());
+/* futó bérlet lejárata: az első alkalomtól számított cfg.packDays nap */
+function packExpiry(c){
+  const days = db.cfg.packDays; if(!days || typeOf(c)==='trial') return null;
+  const size = sizeOf(c), cs = sorted(c).filter(x => !x.trial), n = cs.length;
+  if(!n || n%size===0) return null;
+  const start = cs[Math.floor(n/size)*size].date, end = addDays(start, days-1);
+  return {start, end, expired: today() > end};
+}
+const mdShort = s => s.slice(5,7)+'.'+s.slice(8,10)+'.';
+const usedSessions = c => typeOf(c)==='trial' ? c.sessions : c.sessions.filter(s => !s.trial);
+const heldCount = c => c.sessions.filter(s => !s.lost).length;
+const lostCount = c => c.sessions.filter(s => s.lost).length;
+function remaining(c){
+  const n = usedSessions(c).length, size = sizeOf(c);
+  if(typeOf(c)==='trial') return Math.max(0, 1-n);
+  if(c.last) return Math.max(0, (c.lastEnd || size) - n);
+  if(n===0) return size;
+  const m = n % size; return m===0 ? 0 : size-m;
+}
+function typeTag(c){ return typeOf(c)==='trial' ? '1 alkalom' : c.last ? 'utolsó bérlet' : ''; }
+const strDots = c => c.strength ? `<span class="sbar" title="${c.strength}/5">`+[1,2,3,4,5].map(i=>`<i class="${i<=c.strength?'on':''}"></i>`).join('')+'</span>' : '';
+function fixDaysText(c){
+  const t = today();
+  const dows = [...new Set(db.members.filter(m => m.clientId===c.id && (!m.to || m.to>=t))
+    .map(m => { const sl = db.slots.find(x => x.id===m.slotId); return sl ? sl.dow : null; }).filter(Boolean))].sort((a,b)=>a-b);
+  return dows.map(d => DOWS[d-1]).join(', ');
+}
+const activeClients = () => db.clients.filter(c => !c.anon);
+function sortedClients(){
+  const so = db.sort || {by:'name', dir:'asc'}, mul = so.dir==='asc' ? 1 : -1;
+  const byName = (a,b) => a.name.localeCompare(b.name,'hu');
+  return [...activeClients()].sort((a,b) => {
+    if(so.by==='sessions'){ const d = heldCount(a)-heldCount(b); if(d) return d*mul; }
+    else if(so.by==='strength'){
+      const x = a.strength||0, y = b.strength||0;
+      if(!x && y) return 1; if(x && !y) return -1;
+      if(x!==y) return (x-y)*mul;
+    } else { const d = byName(a,b); if(d) return d*mul; }
+    return byName(a,b);
+  });
+}
+const cap = k => k.charAt(0).toUpperCase()+k.slice(1);
+function bodyStats(c){
+  const held = c.sessions.filter(s => !s.lost);
+  if(!held.length) return '';
+  const counts = {};
+  held.forEach(s => (s.tags||[]).forEach(t => counts[t] = (counts[t]||0)+1));
+  const keys = [...TAGS, ...Object.keys(counts).filter(k => !TAGS.includes(k))];
+  const max = Math.max(1, ...keys.map(k => counts[k]||0));
+  return secCard('body', 'Edzett testrészek (hányszor)', '', keys.map(k =>
+    `<div class="stat"><span class="sl">${esc(cap(k))}${TAGS.includes(k) ? '' : ' (régi)'}</span><span class="st"><i class="${k==='egyéb'?'oth':''}" style="width:${(counts[k]||0)/max*100}%"></i></span><b>${counts[k]||0}</b></div>`).join(''), true);
+}
+function last(c){ const t = today(); const s = sorted(c).filter(x => x.date <= t && !x.lost); return s.length ? s[s.length-1].date : null; }
+const parseW = v => { const w = String(v||'').trim().replace(',','.'); const f = parseFloat(w); return w==='' || !isFinite(f) ? null : Math.round(f*10)/10; };
+function readDoneForm(){
+  const d = ui.done;
+  d.weight = document.getElementById('d-w').value;
+  d.note = document.getElementById('d-note').value;
+}
+const MONTHS = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const addMonths = (ym,n) => { const [y,m] = ym.split('-').map(Number); const d = new Date(y, m-1+n, 1); return d.getFullYear()+'-'+pad(d.getMonth()+1); };
+const monthLabel = ym => ym.slice(0,4)+'. '+MONTHS[+ym.slice(5,7)-1];
+const money = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft';
+const parseMoney = v => { const n = parseInt(String(v||'').replace(/[^\d]/g,''),10); return isFinite(n) ? n : null; };
+/* ha változik a bérlet alapmérete, a már elkezdett vendégek a régi méretnél maradnak (különben a korábbi bérletek elszámolása elcsúszna) */
+function freezeSizes(newSize){
+  const old = packSize(); if(newSize===old) return;
+  db.clients.forEach(c => { if(typeOf(c)!=='trial' && !c.size && (usedSessions(c).length || (c.pays||[]).length)) c.size = old; });
+}
+function priceAt(date){ let r = null; db.prices.forEach(p => { if(p.from<=date && (!r || p.from>=r.from)) r = p; }); return r; }
+/* egy edzés értéke: bérletes = a bérlet 1/10 része, 1 alkalom = az 1 alkalom ára; a megtörtént (befagyasztott) edzés értéke nem változik */
+function sessionValues(c){
+  const m = new Map(), ty = typeOf(c), ss = sorted(c);
+  const counted = ty==='trial' ? ss : ss.filter(x => !x.trial);
+  const end = c.last ? (c.lastEnd || sizeOf(c)) : Infinity;
+  const over = new Set(ty==='trial' || end===Infinity ? [] : counted.slice(end).map(x => x.id));
+  ss.forEach(x => {
+    if(over.has(x.id)){ m.set(x.id,0); return; }
+    if(x.val!==undefined && x.val!==null){ m.set(x.id,x.val); return; }
+    const pr = priceAt(x.date);
+    m.set(x.id, !pr ? 0 : (ty==='trial' || x.trial) ? pr.single : perSession(pr));
+  });
+  return m;
+}
+/* tervezett alkalmak: mától a következő hónap végéig, a fix beosztásból (lemondott, már rögzített és szabadságos napok nélkül) */
+function planInfo(){
+  const t = today(), end = addDays(addMonths(t.slice(0,7),2)+'-01',-1);
+  const planned = [], offMissed = [], cap = new Map();
+  db.clients.forEach(c => cap.set(c.id, (typeOf(c)==='trial' || c.last) ? remaining(c) : Infinity));
+  const val = (c,d) => { const pr = priceAt(d); return !pr ? 0 : typeOf(c)==='trial' ? pr.single : perSession(pr); };
+  for(let d=t; d<=end; d=addDays(d,1)){
+    slotsOn(d).sort((a,b) => a.time.localeCompare(b.time)).forEach(sl => {
+      const off = !!offAt(sl,d);
+      attendees(sl,d).forEach(a => {
+        if(a.skipped) return;
+        const c = db.clients.find(x => x.id===a.clientId);
+        if(doneOf(c, sessKey(sl.id,a.clientId,d), d)) return;
+        if(off){ offMissed.push({cid:c.id, date:d, value:val(c,d)}); return; }
+        if(cap.get(c.id) <= 0) return;
+        cap.set(c.id, cap.get(c.id)-1);
+        planned.push({cid:c.id, date:d, value:val(c,d)});
+      });
+    });
+  }
+  return {planned, offMissed};
+}
+function unmarkedPast(ym){
+  const t = today(); let n = 0;
+  for(let d=ym+'-01'; d.startsWith(ym) && d<t; d=addDays(d,1)){
+    slotsOn(d).forEach(sl => attendees(sl,d).forEach(a => {
+      if(a.skipped || offAt(sl,d)) return;
+      const c = db.clients.find(x => x.id===a.clientId);
+      if(!doneOf(c, sessKey(sl.id,a.clientId,d), d)) n++;
+    }));
+  }
+  return n;
+}
+function monthRevenue(ym){
+  const per = new Map();
+  const get = id => { if(!per.has(id)) per.set(id,{cid:id,rv:0,rn:0,pv:0,pn:0,ln:0}); return per.get(id); };
+  let realV=0, realN=0, planV=0, planN=0, lostV=0, lostN=0;
+  db.clients.forEach(c => {
+    const vals = sessionValues(c);
+    c.sessions.forEach(x => {
+      if(!x.date.startsWith(ym)) return;
+      const v = vals.get(x.id) || 0, e = get(c.id);
+      e.rv += v; e.rn++; realV += v; realN++;
+      if(x.lost){ e.ln++; lostV += v; lostN++; }
+    });
+  });
+  const P = planInfo();
+  P.planned.forEach(x => { if(!x.date.startsWith(ym)) return; const e = get(x.cid); e.pv += x.value; e.pn++; planV += x.value; planN++; });
+  const om = P.offMissed.filter(x => x.date.startsWith(ym));
+  return {per:[...per.values()], realV, realN, planV, planN, lostV, lostN, offN:om.length, offV:om.reduce((a,x) => a+x.value,0), unmarked:unmarkedPast(ym)};
+}
+const toMin = t => +t.slice(0,2)*60 + +t.slice(3,5);
+/* időpont élettartama: from–to (zárolt múlt), no = törölt egyes napok */
+const live = (sl,date) => (!sl.from || sl.from<=date) && (!sl.to || date<=sl.to) && !(sl.no && sl.no.includes(date));
+const slotsOn = date => db.slots.filter(sl => sl.dow===dowOf(date) && live(sl,date));
+const curSlots = () => db.slots.filter(sl => !sl.to || sl.to>=today());
+const offHits = (o,sl) => !o.t1 || (toMin(sl.time) < toMin(o.t2) && toMin(sl.time)+(sl.dur||60) > toMin(o.t1));
+/* egész napos szabadság az adott napon */
+const offOn = date => db.offs.find(o => !o.t1 && o.from<=date && date<=o.to) || null;
+/* az adott időpontot érintő szabadság (egész napos vagy részleges) */
+const offAt = (sl,date) => db.offs.find(o => o.from<=date && date<=o.to && offHits(o,sl)) || null;
+const offLabel = o => md(o.from)+(o.from!==o.to ? '–'+md(o.to) : '')+(o.t1 ? ' · '+o.t1+'–'+o.t2 : '');
+/* van-e adat az időponton a megadott nap előtt (edzés, lemondás, foglalás, fix tag) */
+function slotHasData(sl, before){
+  const pre = sl.id+'|';
+  return db.clients.some(c => c.sessions.some(x => x.ref && x.ref.startsWith(pre) && x.date<before))
+    || db.extras.some(x => x.slotId===sl.id && x.date<before) || db.skips.some(x => x.slotId===sl.id && x.date<before)
+    || db.members.some(m => m.slotId===sl.id && m.from<before);
+}
+function affected(o){
+  let bookings = 0; const names = new Set();
+  let d = o.from, guard = 0;
+  while(d <= o.to && guard++ < 400){
+    slotsOn(d).filter(sl => offHits(o,sl)).forEach(sl => attendees(sl,d).filter(a => !a.skipped).forEach(a => { bookings++; names.add(cname(a.clientId)); }));
+    d = addDays(d,1);
+  }
+  return {bookings, names:[...names].sort((x,y)=>x.localeCompare(y,'hu'))};
+}
+function addLost(slotId, clientId, date){
+  const c = db.clients.find(x => x.id===clientId), key = sessKey(slotId,clientId,date);
+  if(c.sessions.some(x => x.ref===key && x.lost)) return;
+  c.sessions.push({id:uid(), date, tags:[], weight:null, note:'', ref:key, lost:true, ...(typeOf(c)==='trial'?{trial:true}:{})});
+}
+function readClientForm(){
+  ui.name = document.getElementById('f-name').value;
+  const ph = document.getElementById('f-phone'); if(ph) ui.phone = ph.value;
+  const l = document.getElementById('f-last'); if(l) ui.last = !!l.checked;
+}
+function daysSince(s){ if(!s) return null; const a = new Date(s+'T00:00:00'), b = new Date(today()+'T00:00:00'); return Math.round((b-a)/864e5); }
+function ago(s){ const d = daysSince(s); if(d===null) return 'még nem volt edzés'; if(d===0) return 'ma volt edzés'; if(d===1) return 'tegnap'; return d+' napja'; }
+/* rég nem jött: volt már edzése, de az utolsó óta legalább cfg.idleDays nap eltelt */
+const idleOf = c => { const l = last(c); return l && daysSince(l) >= db.cfg.idleDays ? daysSince(l) : 0; };
+const idleClients = () => activeClients().filter(idleOf);
+/* a vendég következő beosztott edzése a következő 4 hétben */
+/* the client's latest calendar session in the past 7 days (today first) not yet recorded */
+function openSession(c){
+  for(let i=0, d=today(); i<8; i++, d=addDays(d,-1)){
+    if(!db.calStart || d < db.calStart) break;
+    const hit = slotsOn(d).sort((a,b) => b.time.localeCompare(a.time)).find(sl => !offAt(sl,d)
+      && attendees(sl,d).some(a => a.clientId===c.id && !a.skipped) && !doneOf(c, sessKey(sl.id,c.id,d), d));
+    if(hit) return {slot:hit, date:d};
+  }
+  return null;
+}
+function nextSession(c){
+  for(let i=0, d=today(); i<28; i++, d=addDays(d,1)){
+    const hit = slotsOn(d).sort((a,b) => a.time.localeCompare(b.time)).find(sl => !offAt(sl,d)
+      && attendees(sl,d).some(a => a.clientId===c.id && !a.skipped) && !doneOf(c, sessKey(sl.id,c.id,d), d));
+    if(hit) return {date:d, time:hit.time};
+  }
+  return null;
+}
+/* a vendégnek küldhető összesítő: csak az ő adatai (egyetlen hely, ahol vendégnek szóló szöveg készül) */
+function clientSummary(c){
+  const L = [`${db.cfg.brand.name || BRAND_DEF} · ${c.name}`];
+  if(typeOf(c)==='trial') L.push(usedSessions(c).length ? 'Próbaedzés: megvolt' : 'Próbaedzés: még nem volt');
+  else {
+    const r = remaining(c), ex = r>0 ? packExpiry(c) : null;
+    L.push(r>0 ? `Bérlet: ${r} alkalom maradt${ex ? (ex.expired ? ` (lejárt: ${md(ex.end)})` : ` (érvényes: ${md(ex.end)})`) : ''}` : 'Bérlet: elfogyott');
+  }
+  const pd = payDue(c); if(pd) L.push('Fizetésre vár: ' + (pd.kind==='trial' ? pd.n+' alkalom' : (pd.pack+1)+'. bérlet'));
+  L.push(`Eddigi edzések: ${heldCount(c)}`);
+  const nx = nextSession(c); if(nx) L.push(`Következő edzés: ${DOW[dowOf(nx.date)-1]}, ${md(nx.date)} ${nx.time}`);
+  const ws = sorted(c).filter(x => x.weight!=null && !x.lost);
+  if(ws.length){ const w1 = ws[ws.length-1].weight, df = Math.round((w1-ws[0].weight)*10)/10, f = v => String(v).replace('.',',');
+    L.push(`Testsúly: ${f(w1)} kg` + (ws.length>1 ? ` (${df>0?'+':''}${f(df)} kg az első mérés óta)` : '')); }
+  return L.join('\n');
+}
+function shareSummary(c){
+  const text = clientSummary(c);
+  if(navigator.share){ navigator.share({text}).catch(()=>{}); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(() => note('Az összesítő a vágólapra került. Illeszd be a Messengerbe vagy SMS-be.'), () => info(`<pre style="white-space:pre-wrap;font:inherit">${esc(text)}</pre>`)); return; }
+  info(`<pre style="white-space:pre-wrap;font:inherit">${esc(text)}</pre>`);
+}
+function futureCount(c){ const t = today(); return c.sessions.filter(x => x.date > t).length; }
+function remPill(c){
+  const t = typeOf(c), r = remaining(c), n = usedSessions(c).length;
+  if(t==='trial') return n ? '<span class="pill zero">1 alkalom · megvolt</span>' : '<span class="pill">1 alkalom · még nem volt</span>';
+  if(db.calStart && !c.anon){
+    const u = payPacks(c).find(p => p.state==='due');
+    if(u && u.i>0){ const extra = n - u.i*sizeOf(c); if(extra>0) return `<span class="pill low">elfogyott · +${extra} fizetetlen</span>`; }
+  }
+  const ex = r>0 ? packExpiry(c) : null;
+  if(ex && ex.expired) return `<span class="pill bad">⚠ lejárt ${mdShort(ex.end)} · ${r} alkalom maradt</span>`;
+  const exT = ex ? ` · lejár ${mdShort(ex.end)}` : '';
+  if(c.last) return r===0 ? '<span class="pill low">elfogyott · utolsó bérlet volt</span>' : `<span class="pill ${r<=2?'low':''}">${r} alkalom maradt · utolsó bérlet${exT}</span>`;
+  if(n && r===0) return '<span class="pill low">elfogyott – új bérlet jön</span>';
+  return `<span class="pill ${r<=2?'low':''}">${r} alkalom maradt${exT}</span>`;
+}
+
+/* ---------- naptár logika ---------- */
+function legendHtml(){
+  const L = (sw, st, t) => `<span class="lg"><span class="sw" style="${st}">${sw}</span>${t}</span>`;
+  return `<b style="font-size:16px">Jelmagyarázat</b><div class="lgs">
+    ${L('0/'+capN(),'background:var(--bg);color:var(--mut)','üres')}
+    ${L('1/'+capN(),'background:var(--acc2)','van szabad hely')}
+    ${L(capN()+'/'+capN(),'background:var(--full);color:var(--onfull);border-color:var(--full)','tele')}
+    ${L((capN()+1)+'/'+capN(),'background:var(--warnbg);color:var(--warn)','túlfoglalt')}
+    ${L('&nbsp;','box-shadow:inset 0 0 0 2.5px var(--acc)','mai nap')}
+    ${L('!','background:var(--offbg);border-color:var(--off);color:var(--off)','elmarad (szabadság, betegség)')}
+    ${L('✓','','megtartva')}
+    ${L('<s>Név</s>','font-weight:400','lemondta')}
+    ${L('Név','color:var(--warn)','késői lemondás (elveszett)')}
+    ${L('Név*','font-weight:400','egyszeri vendég')}
+    ${L('V2','border:1.5px solid var(--mut)','2 várólistás illik ide, és van szabad hely')}
+  </div><p class="sub" style="margin:12px 0 0">Koppints egy cellára a részletekhez.</p>`;
+}
+const DURS = [[30,'30 perc'],[45,'45 perc'],[60,'1 óra'],[90,'1,5 óra'],[120,'2 óra']];
+const endTime = s => { const [h,m] = s.time.split(':').map(Number); const t = h*60+m+(s.dur||60); return pad(Math.floor(t/60)%24)+':'+pad(t%60); };
+const slotsSorted = () => [...db.slots].sort((a,b)=> a.dow-b.dow || a.time.localeCompare(b.time));
+function fixMembers(slot, date){ return db.members.filter(m => m.slotId===slot.id && m.from<=date && (!m.to || date<=m.to)); }
+function attendees(slot, date){
+  const out = [];
+  fixMembers(slot,date).forEach(m => {
+    if(out.some(o => o.clientId===m.clientId)) return;
+    const skipped = db.skips.some(k => k.slotId===slot.id && k.clientId===m.clientId && k.date===date);
+    out.push({clientId:m.clientId, kind:'fix', memberId:m.id, skipped});
+  });
+  db.extras.filter(x => x.slotId===slot.id && x.date===date).forEach(x => {
+    if(!out.some(o => o.clientId===x.clientId)) out.push({clientId:x.clientId, kind:'extra', extraId:x.id, skipped:false});
+  });
+  return out.filter(o => db.clients.some(c => c.id===o.clientId));
+}
+const occ = (slot,date) => attendees(slot,date).filter(a => !a.skipped).length;
+const baseOcc = (slot,date) => fixMembers(slot,date).length;
+const sessKey = (slotId,clientId,date) => slotId+'|'+clientId+'|'+date;
+function doneOf(c, key, date){
+  return c.sessions.find(s => s.ref===key && !s.lost) || c.sessions.find(s => s.date===date && !s.ref) || null;
+}
+function occPill(n){
+  const cls = n>capN() ? 'low' : n===capN() ? 'full' : n===0 ? 'zero' : '';
+  return `<span class="pill ${cls}">${n}/${capN()}</span>`;
+}
+function fixSlotsText(c){
+  const t = today();
+  const ms = db.members.filter(m => m.clientId===c.id && (!m.to || m.to>=t));
+  const ss = ms.map(m => db.slots.find(s => s.id===m.slotId)).filter(Boolean)
+    .sort((a,b)=> a.dow-b.dow || a.time.localeCompare(b.time));
+  return ss.map(s => DOWS[s.dow-1]+' '+s.time).join(', ');
+}
+
+/* ---------- fizetés ---------- */
+const PAYM = {atutalas:'átutalás', keszpenz:'készpénz'};
+/* default payment method: the client's latest, else the trainer's latest */
+function lastMethod(c){
+  const mine = [...((c && c.pays) || [])].sort((a,b) => b.date.localeCompare(a.date));
+  if(mine.length) return mine[0].method;
+  const all = db.clients.flatMap(x => x.pays || []).sort((a,b) => b.date.localeCompare(a.date));
+  return all.length ? all[0].method : null;
+}
+/* a hónap fizetései, amelyekhez még nincs számla jelölve (bérlet és 1 alkalmas fizetés) */
+function noInvoice(ym){
+  const out = [];
+  activeClients().forEach(c => {
+    (c.pays||[]).forEach(p => { if(!p.inv && p.date.slice(0,7)===ym) out.push({cid:c.id, date:p.date, method:p.method, what:(p.pack+1)+'. bérlet'}); });
+    c.sessions.forEach(x => { if(x.paid && !x.paid.inv && x.paid.date.slice(0,7)===ym) out.push({cid:c.id, date:x.paid.date, method:x.paid.method, what:'1 alkalom'}); });
+  });
+  return out.sort((a,b) => b.date.localeCompare(a.date));
+}
+/* bérletek fizetési állapota: archív (a naptár kezdőnapja előtt indult) bérletet nem követ */
+function payPacks(c){
+  if(typeOf(c)==='trial' || !db.calStart) return [];
+  const size = sizeOf(c), cs = sorted(c).filter(x => !x.trial), n = cs.length, groups = [];
+  for(let i=0;i<n;i+=size) groups.push(cs.slice(i,i+size));
+  const lastIdx = c.last ? Math.floor(((c.lastEnd || size)-1)/size) : Infinity;
+  const cur = (n>0 && n%size===0) ? n/size : Math.floor(n/size);
+  const pays = c.pays || [], payOf = i => pays.find(p => p.pack===i) || null;
+  const isArch = i => !!(groups[i] && groups[i][0].date < db.calStart);
+  const top = Math.min(lastIdx, (payOf(cur) || isArch(cur)) ? cur+1 : cur), out = [];
+  for(let i=0;i<=top;i++){
+    const g = groups[i], pay = payOf(i);
+    out.push({i, pay, state: pay ? 'paid' : isArch(i) ? 'arch' : g ? 'due' : i===cur ? (n===0 ? 'first' : 'next') : 'later'});
+  }
+  return out;
+}
+const trialUnpaid = c => !db.calStart ? [] : c.sessions.filter(x => !x.lost && (typeOf(c)==='trial' || x.trial) && !x.paid && x.date >= db.calStart);
+function payDue(c){
+  if(c.anon || !db.calStart) return null;
+  const u = trialUnpaid(c); if(u.length) return {kind:'trial', n:u.length};
+  const p = payPacks(c).find(x => !x.pay && x.state!=='later' && x.state!=='arch');
+  return p ? {kind:'pack', pack:p.i, state:p.state} : null;
+}
+const PAYST = {due:'fizetésre vár', next:'fizetésre vár (új bérlet)', first:'fizetésre vár', later:'következő bérlet · nem esedékes'};
+function payCard(c){
+  if(c.anon || !db.calStart) return '';
+  let h = '';
+  const u = trialUnpaid(c).length;
+  if(u) h += `<div class="warn paywarn">${u} kifizetetlen alkalom. Koppints az edzésre a fizetés rögzítéséhez.</div>`;
+  const ps = payPacks(c);
+  if(ps.length){
+    const open = ps.find(p => !p.pay && p.state!=='later' && p.state!=='arch');
+    const ar = ps.filter(p => p.state==='arch'), rest = ps.filter(p => p.state!=='arch');
+    const arRow = ar.length ? `<div class="payrow"><b class="grow">${ar.length>1 ? `${ar[0].i+1}.–${ar[ar.length-1].i+1}.` : `${ar[0].i+1}.`} bérlet</b><span class="sub">✓ archív · rendezett</span></div>` : '';
+    h += secCard('pay', 'Fizetés', open ? '<span class="pill pay" style="font-size:12px;padding:2px 8px">fizetésre vár</span>' : '', [...rest].reverse().map(p => {
+      const lab = `<b class="grow">${p.i+1}. bérlet</b>`;
+      if(p.pay) return `<button class="payrow" data-a="editpay" data-p="${p.i}">${lab}<span class="sub">✓ kifizetve · ${md(p.pay.date)} · ${PAYM[p.pay.method]} · ${p.pay.inv ? 'számla ✓' : '<b>nincs számla</b>'}</span></button>`;
+      return `<div class="payrow">${lab}<span class="pill ${p.state==='later' ? 'zero' : 'pay'}">${PAYST[p.state]}</span>${open && open.i===p.i ? `<button class="mini ok" data-a="newpay" data-p="${p.i}">Fizetés rögzítése</button>` : (p.state==='later' && !open ? `<button class="mini" data-a="newpay" data-p="${p.i}">Előre fizetés</button>` : '')}</div>`;
+    }).join('') + arRow, true);
+  }
+  return h;
+}
+function payTag(c,s){
+  if(!db.calStart || s.lost || !(typeOf(c)==='trial' || s.trial) || s.date < db.calStart) return '';
+  return s.paid ? `<span class="sub">✓ fizetve</span>` : `<span class="pill pay" style="font-size:12px;padding:1px 8px">fizetésre vár</span>`;
+}
+function readSetupForm(){
+  ['name','sub','size','pack','single','days'].forEach(k => { const e = document.getElementById('s-'+k); if(e) ui[k] = e.value; });
+}
+function setupPriceError(){
+  const size = parseMoney(ui.size), pack = parseMoney(ui.pack), single = parseMoney(ui.single), days = parseMoney(ui.days);
+  if(size!==null && (size<1 || size>100)) return 'A bérlet alkalomszáma 1 és 100 között legyen.';
+  if((pack===null) !== (single===null)) return 'Add meg mindkét árat, vagy hagyd mindkettőt üresen.';
+  if(days!==null && days>730) return 'Az érvényesség legfeljebb 730 nap lehet.';
+  return '';
+}
+function finishSetup(){
+  const b = db.cfg.brand;
+  b.name = String(ui.name||'').trim().slice(0,40); b.sub = String(ui.sub||'').trim().slice(0,60); if(PAL[ui.color]) b.color = ui.color;
+  const size = parseMoney(ui.size) || PACK, pack = parseMoney(ui.pack), single = parseMoney(ui.single);
+  if(pack!==null && single!==null && !db.prices.length) db.prices.push({from:'1970-01-01', pack, single, ...(size!==PACK ? {size} : {})});
+  db.cfg.packDays = parseMoney(ui.days) || 0;
+  db.cfg.setupDone = true; save(); applyBrand(); ui = null; render();
+}
+function readPayForm(){ const d = document.getElementById('f-pdate'); if(d && d.value) ui.date = d.value; const v = document.getElementById('f-pinv'); if(v) ui.inv = !!v.checked; }
+
+/* ---------- várólista ---------- */
+const slotLabel = sl => DOWS[sl.dow-1]+' '+sl.time;
+function cleanWait(){
+  db.wait = (db.wait||[]).filter(w => { const c = db.clients.find(x => x.id===w.clientId); return c && !c.anon; });
+  const ok = id => db.slots.some(sl => sl.id===id);
+  const ok2 = id => ok(id) && db.slots.some(sl => sl.id===id && (!sl.to || sl.to>=today()));
+  db.wait.forEach(w => { w.fix = w.fix.filter(ok2); w.flex = w.flex.filter(ok2); });
+  db.wait = db.wait.filter(w => w.fix.length || w.flex.length);
+}
+function waitFor(slot,date){
+  if(date < today() || offAt(slot,date) || !live(slot,date) || (db.calStart && date < db.calStart) || occ(slot,date) >= capN()) return [];
+  const at = attendees(slot,date);
+  return db.wait.filter(w => (w.fix.includes(slot.id) || w.flex.includes(slot.id)) && !at.some(a => a.clientId===w.clientId))
+    .sort((a,b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
+}
+function otherSameDay(sl,date,cid){
+  return slotsOn(date).filter(x => x.id!==sl.id && attendees(x,date).some(a => a.clientId===cid && !a.skipped)).map(x => x.time).sort();
+}
+/* apply=false: csak ellenőriz ({err} vagy {warn}); apply=true: végrehajtja */
+function placeOnce(sl,date,cid,apply){
+  if(!live(sl,date)) return {err:'Ezen a napon ez az időpont nem létezik.'};
+  if(db.calStart && date < db.calStart) return {err:`A naptár kezdőnapja ${md(db.calStart)}. Korábbi edzést a vendégadatlapon rögzíts (archív).`};
+  const me = attendees(sl,date).find(a => a.clientId===cid);
+  if(me) return {err: me.skipped ? `${cname(cid)} ezen az alkalmon már szerepel, de lemondta. Ha mégis jön, használd a „Mégis jön” gombot.` : `${cname(cid)} már be van írva erre az alkalomra.`};
+  if(occ(sl,date) >= capN()) return {err:`Ez az alkalom tele van (${capN()}/${capN()}). Csak akkor rakható be valaki, ha előbb valaki lemondja (Lemondta: most), vagy másik napot választasz.`};
+  if(!apply){ const o = otherSameDay(sl,date,cid); return o.length ? {warn:`${cname(cid)} aznap (${md(date)}) már be van írva ${o.join(', ')} órára. Mégis beteszed ide is?`} : null; }
+  db.extras.push({id:uid(), slotId:sl.id, clientId:cid, date}); return null;
+}
+function placeFix(sl,date,cid,apply){
+  if(db.calStart && date < db.calStart) return {err:`A naptár kezdőnapja ${md(db.calStart)}. Korábbi napra nem rakható be fix vendég.`};
+  const mine = db.members.filter(m => m.slotId===sl.id && m.clientId===cid && (!m.to || m.to>=date));
+  if(mine.some(m => m.from<=date)) return {err:`${cname(cid)} már fix vendég ezen az időponton.`};
+  const inAt = d => attendees(sl,d).some(a => a.clientId===cid);
+  for(let i=0;i<12;i++){
+    const d = addDays(date, 7*i);
+    if(sl.to && d > sl.to) break;
+    if(!live(sl,d)) continue;
+    if(!inAt(d) && occ(sl,d) >= capN()) return {err:`${md(d)} dátumon már tele van (${capN()}/${capN()}), így nem rakható be fixen. Szabadíts fel helyet, vagy add hozzá csak egyszeri vendégként.`};
+  }
+  if(!apply){
+    const cl = [];
+    for(let i=0;i<12;i++){ const d = addDays(date, 7*i), o = otherSameDay(sl,d,cid); if(o.length) cl.push(md(d)+' ('+o.join(', ')+')'); }
+    return cl.length ? {warn:`${cname(cid)} ezeken a napokon egy másik időpontban is be van írva: ${cl.slice(0,6).join(', ')}${cl.length>6 ? ' …' : ''}. Mégis beteszed fixen?`} : null;
+  }
+  /* ahol már szerepel (egyszeri vagy későbbi fix), oda nem kerül be még egyszer */
+  db.extras = db.extras.filter(x => !(x.slotId===sl.id && x.clientId===cid && x.date>=date));
+  const later = mine.filter(m => m.from>date).sort((a,b) => a.from.localeCompare(b.from));
+  if(later.length) later[0].from = date;
+  else db.members.push({id:uid(), slotId:sl.id, clientId:cid, from:date, to:null});
+  return null;
+}
+function tryPlace(kind, sl, date, cid, after){
+  const f = kind==='fix' ? placeFix : placeOnce;
+  const r = f(sl,date,cid,false);
+  if(r && r.err) return note(r.err);
+  const go = () => { const r2 = f(sl,date,cid,true); if(r2 && r2.err) return note(r2.err); save(); render(); if(after) after(); };
+  if(r && r.warn) ask(r.warn, go); else go();
+}
+const waitLabs = ids => slotsSorted().filter(sl => ids.includes(sl.id)).map(slotLabel).join(', ');
+const telLink = c => c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>` : '';
+function renderWait(hd, app, fab){
+  hd.innerHTML = `<h1>Várólista</h1>`;
+  let h = '';
+  if(!db.slots.length) h += emptyBox('cal', 'Még nincs időpont.', 'A várólista a Naptár időpontjaihoz kapcsolódik.', '<button class="icon" data-a="tab" data-t="cal">Naptár megnyitása</button>');
+  else if(!db.wait.length) h += emptyBox('wait', 'Nincs senki a várólistán.', 'Ide kerül, aki fix időpontra vár. Ha felszabadul egy hely, az app jelzi, kit hívhatsz.');
+  h += [...db.wait].sort((a,b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id)).map(w => {
+    const c = db.clients.find(x => x.id===w.clientId);
+    return `<div class="card"><div class="row"><b class="grow">${esc(c.name)}</b><span class="sub">${md(w.ts)}</span></div>
+      ${c.phone ? `<div class="sub">${telLink(c)}</div>` : ''}
+      ${w.fix.length ? `<div class="sub">Fix helyet kér: ${esc(waitLabs(w.fix))}</div>` : ''}
+      ${w.flex.length ? `<div class="sub">Beugró: ${esc(waitLabs(w.flex))}</div>` : ''}
+      ${w.note ? `<div class="sub">${esc(w.note)}</div>` : ''}
+      <div class="minis"><button class="mini" data-a="editwait" data-id="${w.id}">Szerkesztés</button><button class="mini" data-a="delwait" data-id="${w.id}">Törlés</button></div></div>`;
+  }).join('');
+  app.innerHTML = h;
+  if(db.slots.length) fab.innerHTML = `<div class="fab"><button class="big" data-a="newwait">+ Várólistára</button></div>`;
+}
+function readWaitForm(){
+  const w = ui.w, sel = document.getElementById('w-cl'), nt = document.getElementById('w-note');
+  if(sel && sel.value) w.clientId = sel.value;
+  if(nt) w.note = nt.value;
+}
+
+/* ---------- render ---------- */
+let navSig = '', navT = null;
+function render(){
+  const y0 = window.scrollY || 0, sel = focusSel();
+  const hd = document.getElementById('hd'), app = document.getElementById('app'), fab = document.getElementById('fabwrap');
+  fab.innerHTML = '';
+  renderTabs();
+  if(tab === 'cal') renderCal(hd, app, fab);
+  else if(tab === 'wait') renderWait(hd, app, fab);
+  else if(tab === 'rev') renderRev(hd, app, fab);
+  else renderClients(hd, app, fab);
+  const sig = `${tab}|${view}|${tab==='cal' ? calWeek : tab==='rev' ? revMonth : ''}`, go = navDir(navSig, sig);
+  navSig = sig;
+  if(go && app.classList){ app.classList.remove('go-r','go-l'); void app.offsetWidth; app.classList.add(go); clearTimeout(navT); navT = setTimeout(() => app.classList.remove(go), 520); }
+  a11y(app); a11y(hd);
+  renderModal();
+  if((window.scrollY || 0) !== y0) window.scrollTo(0, y0);
+  if(!go && document.activeElement===document.body) refocus(sel);
+  syncHistory();
+}
+function renderTabs(){   /* built once, so the active pill can slide between tabs */
+  const nav = document.getElementById('tabs'), i = Math.max(0, TABS.findIndex(t => t[0]===tab));
+  if(!nav.dataset.on) nav.innerHTML = '<i class="tpill" aria-hidden="true"></i>' + TABS.map(([k,l,ic]) =>
+    `<button data-a="tab" data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join('');
+  nav.dataset.on = tab;
+  if(!nav.querySelectorAll) return;
+  nav.querySelectorAll('button').forEach((b,j) => { b.classList.toggle('on', j===i); if(j===i) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  nav.querySelector('.tpill').style.transform = `translateX(${i*100}%)`;
+}
+
+/* empty state: icon + one line of what goes here + optional single action */
+const emptyBox = (tabKey, title, text, action) => `<div class="empty"><svg class="ei" viewBox="0 0 24 24" aria-hidden="true">${TABS.find(t => t[0]===tabKey)[2]}</svg><b>${title}</b>${text ? '<br>'+text : ''}${action || ''}</div>`;
+/* colour theme picker: settings and setup wizard; each card is a tiny preview of the themed app */
+const palPreview = k => { const v = themeVars(k,false); return `<i class="pv" style="background:${v.bg};border-color:${v.line}"><b style="background:${v.hdbg}"></b><u style="background:${v.card};border-color:${v.line}"><s style="background:${v.acc2}"></s></u><em style="background:${v.acc}"></em><q style="background:${v.tabbg}"></q></i>`; };
+const palPicker = (sel, act) => `<div class="pals" role="radiogroup" aria-label="Színvilág">${Object.keys(PAL).map(k => `<button type="button" class="pal ${sel===k?'on':''}" role="radio" aria-checked="${sel===k}" data-a="${act}" data-k="${k}">${palPreview(k)}<span>${esc(PAL[k][0])}</span></button>`).join('')}</div>`;
+
+function renderClients(hd, app, fab){
+  if(view === 'list'){
+    hd.innerHTML = `${brandHd()}<button class="icon" data-a="settings">⚙︎ Beállítások</button>`;
+    let h = `<h1 class="ptl">Vendégek</h1>` + installWarn() + backupWarn();
+    if(!activeClients().length) h += emptyBox('clients', 'Még nincs vendég.', 'Vedd fel az elsőt lent: név, bérlet vagy 1 alkalom. A fix időpontot utána a Naptárban adod meg.');
+    const so = db.sort || {by:'name', dir:'asc'};
+    if(activeClients().length > 1) h += `<div class="sortbar"><span class="lbl">Rendezés:</span>${[['name','Név'],['sessions','Edzések'],['strength','Erő']].map(([k,l]) =>
+      `<button class="chip ${so.by===k?'on':''}" data-a="sort" data-k="${k}">${l}${so.by===k ? (so.dir==='asc' ? ' ↑' : ' ↓') : ''}</button>`).join('')}${activeClients().some(payDue) || payOnly ? `<button class="chip ${payOnly?'on':''}" data-a="payfilter">Fizetésre vár</button>` : ''}${idleClients().length || idleOnly ? `<button class="chip ${idleOnly?'on':''}" data-a="idlefilter">Rég nem jött (${idleClients().length})</button>` : ''}</div>`;
+    const shown = sortedClients().filter(c => (!payOnly || payDue(c)) && (!idleOnly || idleOf(c)));
+    if(!shown.length && activeClients().length) h += emptyBox('clients', 'Nincs ilyen vendég.', `A ${[payOnly && '„Fizetésre vár”', idleOnly && '„Rég nem jött”'].filter(Boolean).join(' és a ')} szűrőnek egy vendég sem felel meg.`, '<button class="icon" data-a="clearfilter">Szűrők törlése</button>');
+    h += shown.map(c => { const fd = fixDaysText(c); return `<div class="card"><button class="client" data-a="open" data-id="${c.id}">
+      <span class="cname">${esc(c.name)}${typeTag(c) ? ` <span class="tag">${typeTag(c)}</span>` : ''}</span>
+      <span class="pills">${remPill(c)}${payDue(c) ? '<span class="pill pay">fizetésre vár</span>' : ''}</span>
+      <div class="sub meta">${heldCount(c)} edzés${c.strength ? ` · erő ${strDots(c)}` : ''}${fd ? ' · '+esc(fd) : ''}${idleOf(c) ? ` · <span class="idle">${idleOf(c)} napja nem jött</span>` : ''}</div></button></div>`; }).join('');
+    app.innerHTML = h;
+    fab.innerHTML = `<div class="fab"><button class="big" data-a="newclient">+ Új vendég</button></div>`;
+  } else if(view === 'settings'){
+    hd.innerHTML = `<button class="icon" data-a="back">‹ Vissza</button><h1>Beállítások</h1>`;
+    const anonN = db.clients.filter(c => c.anon).length;
+    const b = db.cfg.brand, prev = prevImport();
+    app.innerHTML = `
+      ${installWarn()}${backupWarn()}
+      <div class="card"><b>Megjelenés</b>
+      <p class="sub">A saját neved, logód és színed. A fejlécben és a mentésfájl nevében jelenik meg.</p>
+      <label>Név / márkanév</label><input id="br-name" maxlength="40" placeholder="${BRAND_DEF}" value="${esc(b.name)}">
+      <label>Alcím (nem kötelező)</label><input id="br-sub" maxlength="60" placeholder="pl. személyi edző" value="${esc(b.sub)}">
+      <label>Logó (PNG, JPG vagy WebP)</label>
+      <div class="brlogo">${b.logo ? `<img src="${esc(b.logo)}" alt="Logó"><button class="icon" data-a="brlogodel">Logó törlése</button>` : '<span class="sub">Nincs logó.</span>'}</div>
+      <label class="icon filebtn">${b.logo ? 'Másik logó feltöltése' : 'Logó feltöltése'}<input type="file" id="br-logo" accept="image/png,image/jpeg,image/webp"></label>
+      <label>Színvilág</label>
+      ${palPicker(b.color,'brcolor')}
+      <label>Világos vagy sötét</label>
+      <div class="chips" role="radiogroup" aria-label="Világos vagy sötét">${MODES.map(([k,l]) => `<button type="button" class="chip ${db.cfg.mode===k?'on':''}" role="radio" aria-checked="${db.cfg.mode===k}" data-a="mode" data-k="${k}">${l}</button>`).join('')}</div></div>
+      <div class="card"><b>Biztonsági mentés</b>
+      <p class="sub">Az adatok csak ezen a telefonon vannak. Ha telefont cserélsz, törlöd az appot vagy a böngésző adatait, az adat elvész. Ezért mentsd fájlba rendszeresen, és tedd felhőtárhelyre (iCloud Drive, Google Drive) vagy küldd el magadnak.</p>
+      <p class="sub">Utolsó mentés: ${db.lastExport ? md(iso(new Date(db.lastExport))) : 'még nem volt'}</p>
+      <button class="big" data-a="export">Mentés fájlba</button></div>
+      <div class="card"><b>Mentési emlékeztető</b>
+      <label class="chk"><input type="checkbox" id="cfg-mon" ${db.cfg.bkMonday ? 'checked' : ''}><span>Hétfőnként, az első megnyitáskor</span></label>
+      <label>Mentés kérése ennyi új edzés után</label><input id="cfg-bk" inputmode="numeric" value="${db.cfg.bkEvery}">
+      <div class="hint">5 és 500 között. Az utolsó mentés óta ${sinceBackup()} új edzés került be.</div></div>
+      <div class="card"><b>Max. létszám időpontonként</b>
+      <input id="cfg-cap" inputmode="numeric" value="${db.cfg.cap}"><div class="hint">1 és 12 között. A meglévő foglalásokat nem érinti.</div></div>
+      <div class="card"><b>„Rég nem jött” jelzés</b>
+      <label>Ennyi nap után jelezzen</label><input id="cfg-idle" inputmode="numeric" value="${db.cfg.idleDays}"><div class="hint">7 és 180 között. A vendéglistán „Rég nem jött” szűrővel látod őket.</div></div>
+      <div class="card"><b>Visszatöltés fájlból</b>
+      <p class="sub">Felülírja a jelenlegi adatokat. A mostani állapotot az app előtte félreteszi, így a visszatöltés visszavonható.</p>
+      <label class="icon filebtn">Mentésfájl kiválasztása<input type="file" id="imp" accept=".json,application/json"></label>
+      ${prev ? `<p class="sub" style="margin-top:12px">Visszatöltés előtti állapot: ${md(iso(new Date(prev.ts)))}</p><button class="icon" data-a="undoimp">Visszatöltés visszavonása</button>` : ''}</div>
+      ${anonN ? `<div class="card"><b>Törölt (anonim) vendégek: ${anonN}</b><p class="sub">Az edzéseik és fizetéseik név nélkül megmaradnak, hogy a bevétel ne változzon.</p></div>` : ''}
+      <div class="card"><b>Minden adat törlése</b>
+      <p class="sub">Véglegesen törli a vendégeket, a naptárat, az árakat, a várólistát és a szabadságokat. A beállítások megmaradnak. Előbb készíts mentést.</p>
+      <button class="big" style="background:var(--card);color:var(--danger);border:1.5px solid var(--danger)" data-a="wipe">Minden adat törlése</button></div>
+      <div class="sub" style="text-align:center;margin:16px 0">Edzőnapló app · verzió ${VERSION}</div>`;
+    document.getElementById('imp').onchange = importFile;
+    document.getElementById('br-logo').onchange = brandLogo;
+    ['name','sub'].forEach(k => { document.getElementById('br-'+k).onchange = e => { db.cfg.brand[k] = e.target.value.trim().slice(0, k==='name'?40:60); e.target.value = db.cfg.brand[k]; save(); applyBrand(); toast('Mentve'); }; });
+    document.getElementById('cfg-mon').onchange = e => { db.cfg.bkMonday = !!e.target.checked; save(); toast('Mentve'); };
+    const num = (id,key,lo,hi,def) => { document.getElementById(id).onchange = e => { const n = parseInt(e.target.value,10); db.cfg[key] = isFinite(n) ? Math.max(lo,Math.min(hi,n)) : def; e.target.value = db.cfg[key]; save(); toast('Mentve'); }; };
+    num('cfg-bk','bkEvery',5,500,50); num('cfg-cap','cap',1,12,3); num('cfg-idle','idleDays',7,180,21);
+  } else {
+    const c = db.clients.find(x => x.id === view);
+    if(!c){ view = 'list'; return renderClients(hd, app, fab); }
+    hd.innerHTML = `<button class="icon" data-a="back">‹ Vissza</button><h1>${esc(c.name)}</h1><button class="icon" data-a="editclient" data-id="${c.id}">Szerk.</button>`;
+    const ss = sorted(c);
+    const ty = typeOf(c), size = sizeOf(c);
+    const counted = ty==='trial' ? ss : ss.filter(s => !s.trial);
+    const trialOld = ty==='trial' ? [] : ss.filter(s => s.trial);
+    const groups = [];
+    for(let i=0;i<counted.length;i+=size) groups.push(counted.slice(i,i+size));
+    const fx = fixSlotsText(c);
+    const sessRow = s => s.lost
+      ? `<button class="sess lost" data-a="editsess" data-id="${s.id}"><span class="d">${md(s.date)}</span><span class="t"><b>Késői lemondás</b> · az alkalom elveszett${s.note ? ' · '+esc(s.note) : ''}</span><span class="chev" aria-hidden="true">›</span></button>`
+      : `<button class="sess${(s.tags||[]).includes('egyéb') ? ' other' : ''}" data-a="editsess" data-id="${s.id}">
+          <span class="d">${md(s.date)}</span>
+          <span class="t">${[...(s.tags||[]).map(t => t==='egyéb' ? '<b>egyéb</b>' : esc(t)), s.note ? esc(s.note) : ''].filter(Boolean).join(' · ') || '<span class="sub">–</span>'}${(s.tags||[]).includes('egyéb') && !s.note ? ' <span class="sub">· nincs magyarázat</span>' : ''}</span>
+          ${s.weight!=null ? `<span class="w">${String(s.weight).replace('.',',')} kg</span>`:''}${payTag(c,s) ? `<span class="w">${payTag(c,s)}</span>` : ''}<span class="chev" aria-hidden="true">›</span></button>`;
+    const lastIdx = c.last ? Math.floor(((c.lastEnd || size)-1)/size) : null;
+    const head = gi => ty==='trial' ? '1 alkalom' : (c.last && gi>lastIdx) ? 'Kereten felüli alkalmak' : `${gi+1}. bérlet · ${groups[gi].length}/${size}${c.last && gi===lastIdx ? ' · utolsó' : ''}`;
+    let h = `<div class="card"><div class="sub">${ty==='trial' ? '1 alkalom' : c.last ? 'Utolsó bérlet' : 'Aktuális bérlet'}</div>${remPill(c)}
+      <div class="sub" style="margin-top:8px">${last(c) ? 'Utoljára: '+ago(last(c)) : 'Még nem volt edzés'} · Összesen ${heldCount(c)} edzés${lostCount(c) ? ' · '+lostCount(c)+' késői lemondás' : ''}</div>
+      ${c.strength ? `<div class="sub">Erőszint: ${strDots(c)} (${c.strength}/5)</div>` : ''}
+      ${fx ? `<div class="sub">Fix időpont: ${esc(fx)}</div>` : ''}
+      ${c.phone ? `<div class="sub">Telefon: <a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a></div>` : ''}
+      ${c.anon ? '' : `<div class="minis"><button class="mini" data-a="share">Összesítő küldése a vendégnek</button></div>`}</div>`;
+    h += payCard(c);
+    if(futureCount(c)) h += `<div class="warn">${futureCount(c)} edzés jövőbeli dátummal szerepel. Ha elírás, koppints rá és javítsd.</div>`;
+    h += weightChart(ss);
+    h += bodyStats(c);
+    if(!ss.length) h += emptyBox('cal', 'Még nincs rögzített edzés.', 'Az edzéseket a Naptárban jelölöd megtartottnak, vagy lent az „+ Edzés” gombbal.');
+    const grpHead = (k, def, label) => { const o = secOpen(k, def); return [`<button class="grp tg" data-a="sec" data-k="${k}" data-def="${def?1:0}" aria-expanded="${o}"><span>${o?'▾':'▸'}</span><span>${label}</span></button>`, o]; };
+    h += [...groups.keys()].reverse().map(gi => { const [hh,o] = grpHead('g'+gi, gi===groups.length-1, head(gi)); return hh + (o ? [...groups[gi]].reverse().map(sessRow).join('') : ''); }).join('');
+    if(trialOld.length){ const [hh,o] = grpHead('tr', !groups.length, '1 alkalom'); h += hh + (o ? [...trialOld].reverse().map(sessRow).join('') : ''); }
+    app.innerHTML = h;
+    fab.innerHTML = `<div class="fab"><button class="big" data-a="newsess">+ Edzés</button></div>`;
+  }
+}
+
+function renderCal(hd, app, fab){
+  if(!calWeek) calWeek = mondayOf(today());
+  const t = today();
+  hd.innerHTML = `<button class="icon" data-a="wk" data-n="-1" aria-label="Előző hét">‹</button><h1 style="text-align:center;font-size:14px">${md(calWeek)}–${md(addDays(calWeek,6))}</h1>
+    <button class="icon" data-a="wk" data-n="0">Ma</button><button class="icon" data-a="wk" data-n="1" aria-label="Következő hét">›</button>`;
+  const wkDays = [0,1,2,3,4,5,6].map(i => addDays(calWeek,i));
+  const wkSlots = db.slots.filter(s => wkDays.some(d => s.dow===dowOf(d) && live(s,d)));
+  const times = [...new Set(wkSlots.map(s => s.time))].sort();
+  const wkEnd = addDays(calWeek,6);
+  const banners = db.offs.filter(o => o.from<=wkEnd && o.to>=calWeek).sort((a,b) => a.from.localeCompare(b.from)).map(o =>
+    `<button class="offb" data-a="editoff" data-id="${o.id}"><span class="grow">${offLabel(o)} · ${esc(o.note || 'nincs edzés')}</span><span>${affected(o).bookings} foglalás ›</span></button>`).join('');
+  let h = `<div class="offbar"><button class="mini" data-a="newoff">+ Szabadság / betegség</button><button class="ibtn" data-a="calinfo" aria-label="Jelmagyarázat">i</button></div>${banners}`;
+  if(!times.length){
+    h += emptyBox('cal', 'Még nincs időpont.', 'Add meg lent a heti fix edzésidőpontjaidat.');
+  } else {
+    h += `<div class="cg"><div class="cg-h"></div>`;
+    for(let i=0;i<7;i++){
+      const date = addDays(calWeek,i);
+      h += `<div class="cg-h ${date===t?'today':''} ${offOn(date)?'off':''}"><b>${DOWS[i]}</b><span>${+date.slice(8,10)}</span></div>`;
+    }
+    times.forEach(tm => {
+      const ends = [...new Set(wkSlots.filter(s => s.time===tm).map(endTime))];
+      h += `<div class="cg-t"><b>${tm}</b>${ends.length===1 ? `<span>${ends[0]}</span>` : ''}</div>`;
+      for(let i=0;i<7;i++){
+        const date = addDays(calWeek,i);
+        const s = db.slots.find(x => x.dow===i+1 && x.time===tm && live(x,date));
+        if(!s){ h += `<div class="cg-e"></div>`; continue; }
+        const at = attendees(s,date), n = at.filter(a => !a.skipped).length;
+        const cls = n>capN() ? 'over' : n===capN() ? 'full' : n===0 ? 'zero' : 'some';
+        const names = at.map(a => {
+          const c = db.clients.find(x => x.id===a.clientId);
+          const done = !!doneOf(c, sessKey(s.id,a.clientId,date), date);
+          let nm = esc(c.name.trim().split(/\s+/)[0]);
+          if(a.kind==='extra') nm += '*';
+          const late = a.skipped && c.sessions.some(x => x.ref===sessKey(s.id,a.clientId,date) && x.lost);
+          if(a.skipped) nm = `<s>${nm}</s>`;
+          return `<span class="n ${late?'lost':''}">${done?'✓':''}${nm}</span>`;
+        }).join('');
+        h += `<button class="cg-c ${cls} ${date===t?'tdy':''} ${offAt(s,date)?'off':''}" data-a="slot" data-s="${s.id}" data-d="${date}"><i class="cnt">${n}/${capN()}</i>${names}${waitFor(s,date).length ? `<b class="vb" title="várólista">V${waitFor(s,date).length}</b>` : ''}</button>`;
+      }
+    });
+    h += `</div>`;
+  }
+  app.innerHTML = h;
+  fab.innerHTML = `<div class="fab"><button class="big" data-a="newslot">+ Új időpontok</button></div>`;
+}
+
+function renderRev(hd, app, fab){
+  const t = today(), cur = t.slice(0,7), nxt = addMonths(cur,1);
+  if(!revMonth) revMonth = cur;
+  const earliest = db.clients.flatMap(c => c.sessions.map(x => x.date.slice(0,7))).concat([cur]).sort()[0];
+  hd.innerHTML = `<button class="icon" data-a="rm" data-n="-1" aria-label="Előző hónap" ${revMonth<=earliest?'disabled':''}>‹</button><h1 style="text-align:center">${monthLabel(revMonth)}</h1>
+    <button class="icon" data-a="rm" data-n="0">Most</button><button class="icon" data-a="rm" data-n="1" aria-label="Következő hónap" ${revMonth>=nxt?'disabled':''}>›</button>`;
+  if(!db.prices.length){
+    app.innerHTML = `<div class="card"><b>Add meg az árakat</b><div class="sub" style="margin:8px 0 12px">A bevétel tervezéséhez kell a bérlet alkalomszáma és ára, valamint az 1 alkalom ára. Egy edzés a bérlet arányos részét éri.</div><button class="big" data-a="editprice">Árak megadása</button></div>`;
+    return;
+  }
+  const R = monthRevenue(revMonth), isCur = revMonth===cur, isPast = revMonth<cur;
+  const total = R.realV + R.planV, heldN = R.realN - R.lostN;
+  let h = `<div class="card"><div class="sub">${isPast ? 'Realizált bevétel' : isCur ? 'Várható bevétel (realizált + tervezett)' : 'Tervezett bevétel'}</div><div class="bignum">${money(total)}</div>`;
+  if(isCur) h += `<div class="sub">Realizált eddig: <b>${money(R.realV)}</b> · ${heldN} edzés</div><div class="sub">Tervezett, hátralévő: <b>${money(R.planV)}</b> · ${R.planN} alkalom</div>`;
+  else if(isPast) h += `<div class="sub">${heldN} edzés</div>`;
+  else h += `<div class="sub">${R.planN} tervezett alkalom, a jelenlegi fix beosztás és az árak alapján</div>`;
+  if(R.lostN) h += `<div class="sub">Ebből késői lemondás: ${R.lostN} alkalom · ${money(R.lostV)}</div>`;
+  h += `</div>`;
+  if(R.unmarked) h += `<div class="warn">${R.unmarked} múltbeli, beosztott alkalom még nincs megtartottnak jelölve, ezek nincsenek benne a számban. Jelöld őket a Naptárban.</div>`;
+  if(R.offN) h += `<div class="warn offw">Szabadság / betegség miatt kimaradó alkalom: ${R.offN} (kb. ${money(R.offV)}). Ez nincs benne a becslésben.</div>`;
+  const rows = R.per.filter(e => e.rn || e.pn).sort((a,b) => (b.rv+b.pv)-(a.rv+a.pv));
+  if(rows.length){
+    h += `<div class="grp">Vendégenként</div><div class="card">` + rows.map(e =>
+      `<div class="rrow"><span class="grow">${esc(cname(e.cid))}<div class="sub">${[e.rn-e.ln ? (e.rn-e.ln)+' edzés' : '', e.ln ? e.ln+' késői lemondás' : '', e.pn ? e.pn+' tervezett' : ''].filter(Boolean).join(' · ')}</div></span><b>${money(e.rv+e.pv)}</b></div>`).join('') + `</div>`;
+  } else h += emptyBox('rev', 'Ebben a hónapban nincs bevétel.', 'Lapozz a nyilakkal egy másik hónapra.');
+  const ni = noInvoice(revMonth);
+  if(ni.length) h += `<div class="grp">Számla nélküli fizetések (${ni.length})</div><div class="card">` + ni.map(x =>
+    `<button class="rrow" style="width:100%;text-align:left" data-a="open" data-id="${x.cid}"><span class="grow">${esc(cname(x.cid))}<div class="sub">${md(x.date)} · ${x.what} · ${PAYM[x.method]}</div></span><span class="sub">›</span></button>`).join('') + `</div>`;
+  const pr = priceAt(t) || db.prices[0];
+  h += `<div class="grp">Árak</div><div class="card"><div class="row"><div class="grow"><div>Bérlet (${pr.size || PACK} alkalmas): <b>${money(pr.pack)}</b>${db.cfg.packDays ? ` · ${db.cfg.packDays} napig érvényes` : ''}</div><div class="sub">Alkalmanként: ${money(perSession(pr))}</div><div style="margin-top:4px">1 alkalom: <b>${money(pr.single)}</b></div></div><button class="mini" data-a="editprice">Módosítás</button></div>
+    ${db.prices.length>1 ? `<div class="sub" style="margin-top:12px">Árváltozások:</div>` + [...db.prices].reverse().map(p => `<div class="sub">${p.from==='1970-01-01' ? 'kezdettől' : md(p.from)}: bérlet ${money(p.pack)} · 1 alkalom ${money(p.single)}</div>`).join('') : ''}</div>`;
+  app.innerHTML = h;
+}
+
+function backupWarn(){
+  const r = backupDue(); if(!r) return '';
+  return `<div class="warn">${bkMsg(r)} <button data-a="export" style="margin-left:8px">Mentés most</button></div>`;
+}
+
+let wSel = null;   /* súlydiagramon kiválasztott pont */
+function niceStep(rg){ for(const st of [0.5,1,2,5,10,20,50]) if(rg/st <= 5) return st; return 100; }
+function weightChart(ss){
+  const pts = ss.filter(s => s.weight!=null).map(s => ({d:s.date, w:s.weight}));
+  if(pts.length < 2) return pts.length===1 ? secCard('w', 'Testsúly', `<b>${String(pts[0].w).replace('.',',')} kg</b>`, `<span class="sub">Egy mérés: ${md(pts[0].d)}</span>`, true) : '';
+  const W=330, H=190, L=34, Rm=10, T=12, B=36, pw=W-L-Rm, ph=H-T-B;
+  const ws = pts.map(x=>x.w), mn = Math.min(...ws), mx = Math.max(...ws);
+  const st = niceStep(Math.max(mx-mn, 1)); let lo = Math.floor(mn/st)*st, hi = Math.ceil(mx/st)*st; if(hi===lo){ lo -= st; hi += st; }
+  const ms = d => parse(d).getTime(), t0 = ms(pts[0].d), t1 = ms(pts[pts.length-1].d), tr = (t1-t0)||1;
+  const X = d => L + (ms(d)-t0)/tr*pw, Y = w => T + (hi-w)/(hi-lo)*ph;
+  const kg = v => (Math.round(v*10)/10).toString().replace('.',',');
+  let g = '';
+  for(let v=lo; v<=hi+1e-9; v+=st){ const y = Y(v).toFixed(1); g += `<line class="gl" x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}"/><text x="${L-5}" y="${(+y+3.5).toFixed(1)}" text-anchor="end">${kg(v)}</text>`; }
+  g += `<line class="gl" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/>`;
+  /* évváltások */
+  const y0 = +pts[0].d.slice(0,4), y1 = +pts[pts.length-1].d.slice(0,4), segs = [];
+  for(let y=y0; y<=y1; y++){ const a = y===y0 ? L : X(y+'-01-01'), b = y===y1 ? W-Rm : X((y+1)+'-01-01'); segs.push({y,a,b}); if(y>y0) g += `<line class="yl" x1="${a.toFixed(1)}" x2="${a.toFixed(1)}" y1="${T}" y2="${T+ph+30}"/>`; }
+  /* dátumfeliratok: csak annyi, amennyi kifér (min. 40 px) */
+  const lab = []; pts.forEach((p,i) => { const x = X(p.d); if(!lab.length || x - X(pts[lab[lab.length-1]].d) >= 40) lab.push(i); });
+  const li = pts.length-1; if(lab[lab.length-1]!==li){ if(X(pts[li].d) - X(pts[lab[lab.length-1]].d) < 40 && lab.length>1) lab.pop(); lab.push(li); }
+  segs.forEach(sg => { if(sg.b - sg.a >= 26) g += `<text x="${((sg.a+sg.b)/2).toFixed(1)}" y="${T+ph+14}" text-anchor="middle" style="font-weight:700">${sg.y}</text>`; });
+  lab.forEach(i => { const x = X(pts[i].d); g += `<text x="${x.toFixed(1)}" y="${T+ph+28}" text-anchor="${i===0?'start':i===li?'end':'middle'}">${pts[i].d.slice(5,7)}.${pts[i].d.slice(8,10)}</text>`; });
+  const line = pts.map(x => X(x.d).toFixed(1)+','+Y(x.w).toFixed(1)).join(' ');
+  const dots = pts.map((x,i) => `<circle cx="${X(x.d).toFixed(1)}" cy="${Y(x.w).toFixed(1)}" r="${wSel===i?5:3.5}" style="fill:var(--link,var(--acc))"/>`).join('');
+  const hits = pts.map((x,i) => `<circle class="hit" data-a="wpt" data-i="${i}" cx="${X(x.d).toFixed(1)}" cy="${Y(x.w).toFixed(1)}" r="12"/>`).join('');
+  let tip = '';
+  if(wSel!=null && pts[wSel]){
+    const p = pts[wSel], txt = `${md(p.d)} · ${kg(p.w)} kg`, tw = txt.length*6.3+14, px = X(p.d), py = Y(p.w);
+    const bx = Math.max(2, Math.min(W-tw-2, px-tw/2)), by = py-34 < 0 ? py+10 : py-34;
+    tip = `<g class="tip" data-a="wpt" data-i="${wSel}"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${tw.toFixed(1)}" height="24" rx="6"/><text x="${(bx+tw/2).toFixed(1)}" y="${(by+16).toFixed(1)}" text-anchor="middle">${txt}</text></g>`;
+  }
+  const f = pts[0].w, l = pts[pts.length-1].w, diff = Math.round((l-f)*10)/10;
+  return secCard('w', 'Testsúly', `<b>${String(l).replace('.',',')} kg</b>`, `<div class="sub">${diff>0?'+':''}${String(diff).replace('.',',')} kg az első mérés óta · koppints egy pontra a részletekért</div>
+    <svg class="wch" viewBox="0 0 ${W} ${H}">${g}<polyline points="${line}" fill="none" style="stroke:var(--link,var(--acc))" stroke-width="2"/>${dots}${hits}${tip}</svg>`, true);
+}
+
+function renderModal(){
+  const m = document.getElementById('modal');
+  paintLayer(m, ui ? ui.type+(ui.done?'-d':'')+(ui.step||'') : '', renderModal0);
+}
+function renderModal0(){
+  const m = document.getElementById('modal');
+  if(!ui){ m.innerHTML=''; return; }
+  if(ui.type === 'client'){
+    const ct = ui.ctype;
+    const strengthBlock = `<label>Erőszint (nem kötelező)</label>
+      <div class="chips">${[1,2,3,4,5].map(v => `<button type="button" class="chip ${ui.strength===v?'on':''}" data-a="str" data-v="${v}">${v}</button>`).join('')}</div>
+      <div class="hint">1 = legkezdőbb, 5 = legerősebb. Koppints újra a kijelölt számra a törléshez.</div>`;
+    const extra = ct==='trial'
+      ? `<div class="hint">Egyetlen alkalom. Ha később bérletet vesz, váltsd át "Bérletes"-re: ez az alkalom nem számít bele a bérletbe.</div>`
+      : `<div class="hint">A bérlet ${sizeOf(db.clients.find(x=>x.id===ui.id) || {})} alkalmas, és alapból folyamatosan megújul: az utolsó alkalom után a következő edzéstől automatikusan új bérlet kezdődik.</div>
+         <label class="chk"><input type="checkbox" id="f-last" ${ui.last ? 'checked' : ''}><span>Utolsó bérlet: a jelenlegi bérlet elfogyása után nem kezdődik új</span></label>`;
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>${ui.id?'Vendég szerkesztése':'Új vendég'}</h2>
+      <label for="f-name">Név</label><input id="f-name" value="${esc(ui.name||'')}" autocomplete="off" data-req="Add meg a vendég nevét.">
+      <label>Telefonszám (nem kötelező)</label><input id="f-phone" type="tel" inputmode="tel" value="${esc(ui.phone||'')}" autocomplete="off">
+      <label>Típus</label><div class="chips">${[['pack','Bérletes'],['trial','1 alkalom']].map(([k,l]) => `<button type="button" class="chip ${ct===k?'on':''}" data-a="ctype" data-t="${k}">${l}</button>`).join('')}</div>
+      ${extra}
+      ${strengthBlock}
+      <div class="btns">${ui.id?'<button class="del" data-a="delclient">Vendég törlése</button>':''}<button data-a="close">Mégse</button><button class="ok" data-a="saveclient">Vendég mentése</button></div></div></div>`;
+    if(!ui.focused){ ui.focused = true; setTimeout(()=>{ const i = document.getElementById('f-name'); if(i && ui && ui.type==='client' && !ui.id) i.focus(); },50); }
+  } else if(ui.type === 'sess'){
+    const s = ui.s;
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>${ui.id?'Edzés szerkesztése':'Új edzés'}</h2>${s.lost ? '<div class="warn">Késői lemondás miatt levont alkalom. Ha törlöd, az alkalom visszakerül a vendég csomagjába.</div>' : ''}
+      <label>Dátum</label>${s.ref
+        ? `<input type="hidden" id="f-date" value="${s.date}"><div class="datebtn" style="opacity:.7">${md(s.date)}</div><div class="hint">Ez az edzés a naptárból került be, a dátuma ott módosítható (Naptár → Visszavonás, majd új időpontra rögzítés).</div>`
+        : `${dateField('f-date',s.date,archMax())}<div class="hint">Itt csak archív edzést rögzíthetsz: legkésőbb ${md(archMax())} Ennél újabb alkalom a Naptárban rögzíthető.</div>`}
+      <label>Izomcsoport</label><div class="chips">${[...TAGS, ...s.tags.filter(t => !TAGS.includes(t))].map(t=>`<button type="button" class="chip ${s.tags.includes(t)?'on':''} ${t==='egyéb'?'oth':''}" data-a="tag" data-t="${t}">${t}</button>`).join('')}</div>
+      ${s.tags.includes('egyéb') ? '<div class="hint oth">Egyéb esetén írd le a megjegyzésben, mi történt és miért.</div>' : ''}
+      <label>Testsúly (kg, nem kötelező)</label><input id="f-w" inputmode="decimal" placeholder="pl. 91,5" value="${s.weight!=null?String(s.weight).replace('.',','):''}">
+      <label>Megjegyzés (nem kötelező)</label><input id="f-note" value="${esc(s.note)}" autocomplete="off">
+      ${(!s.lost && db.calStart && s.date >= db.calStart && (s.trial || typeOf(db.clients.find(x=>x.id===view)||{})==='trial')) ? `<label>Kifizette?</label><div class="chips">${[['','Még nem'],['atutalas','Átutalás'],['keszpenz','Készpénz']].map(([k,l]) => `<button type="button" class="chip ${((s.paid&&s.paid.method)||'')===k?'on':''}" data-a="spay" data-k="${k}">${l}</button>`).join('')}</div>${s.paid ? `<label class="chk"><input type="checkbox" id="f-sinv" ${s.paid.inv ? 'checked' : ''}><span>Számla kiállítva</span></label>` : ''}` : ''}
+      <div class="btns">${ui.id?'<button class="del" data-a="delsess">Edzés törlése</button>':''}<button data-a="close">Mégse</button><button class="ok" data-a="savesess">Edzés mentése</button></div></div></div>`;
+  } else if(ui.type === 'pay'){
+    const c = db.clients.find(x => x.id===ui.cid);
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>${ui.id ? 'Fizetés szerkesztése' : 'Fizetés rögzítése'}</h2>
+      <div class="sub" style="margin:-8px 0 8px">${esc(c.name)} · ${ui.pack+1}. bérlet</div>
+      <label>Mikor fizetett?</label>${dateField('f-pdate',ui.date,today())}
+      <label>Hogyan?</label><div class="chips">${[['atutalas','Átutalás'],['keszpenz','Készpénz']].map(([k,l]) => `<button type="button" class="chip ${ui.method===k?'on':''}" data-a="paym" data-k="${k}">${l}</button>`).join('')}</div>
+      <label class="chk"><input type="checkbox" id="f-pinv" ${ui.inv ? 'checked' : ''}><span>Számla kiállítva</span></label>
+      <div class="btns">${ui.id ? '<button class="del" data-a="delpay">Visszavonás</button>' : ''}<button data-a="close">Mégse</button><button class="ok" data-a="savepay">Fizetés mentése</button></div></div></div>`;
+  } else if(ui.type === 'wait'){
+    const w = ui.w;
+    const cands = activeClients().filter(c => c.id===w.clientId || !db.wait.some(x => x.clientId===c.id)).sort((a,b) => a.name.localeCompare(b.name,'hu'));
+    const cs = curSlots(), days = [...new Set(cs.map(sl => sl.dow))].sort((x,y) => x-y), times = [...new Set(cs.map(sl => sl.time))].sort();
+    const chips = (key, act) => `<div class="wgrid" style="grid-template-columns:repeat(${days.length},minmax(0,1fr))">${days.map(d => `<div class="wh">${DOWS[d-1]}</div>`).join('')}${times.map(tm => days.map(d => {
+      const sl = cs.filter(x => x.dow===d && x.time===tm).sort((a,b) => (a.to?1:0)-(b.to?1:0))[0];
+      return sl ? `<button type="button" class="chip ${w[key].includes(sl.id)?'on':''}" data-a="${act}" data-s="${sl.id}">${tm}</button>` : '<div></div>';
+    }).join('')).join('')}</div>`;
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>${ui.id ? 'Várólista szerkesztése' : 'Várólistára'}</h2>
+      <label>Vendég</label><select id="w-cl" ${ui.id ? 'disabled' : ''}>${cands.map(c => `<option value="${c.id}" ${c.id===w.clientId?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+      <label>Fix helyet kér (bármelyik jó)</label>${chips('fix','wfix')}
+      <label>Beugróként ezekre jöhet</label>${chips('flex','wflex')}
+      <label>Megjegyzés (nem kötelező)</label><input id="w-note" value="${esc(w.note)}" autocomplete="off">
+      <div class="btns"><button data-a="close">Mégse</button><button class="ok" data-a="savewait">Mentés a várólistára</button></div></div></div>`;
+  } else if(ui.type === 'setup'){
+    const st = ui.step, dots = `<p class="stepn">${st}. lépés a 3-ból</p><div class="steps" aria-hidden="true">${[1,2,3].map(i => `<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+    let body;
+    if(st===1) body = `<h2>Üdv! Állítsuk be az appot</h2><p class="sub">Három rövid lépés. Bármikor módosíthatod a Beállításokban.</p>
+      <label>Neved vagy márkaneved</label><input id="s-name" maxlength="40" value="${esc(ui.name)}" placeholder="${BRAND_DEF}" autocomplete="off">
+      <label>Alcím (nem kötelező)</label><input id="s-sub" maxlength="60" value="${esc(ui.sub)}" placeholder="pl. személyi edző" autocomplete="off">
+      <label>Színvilág</label>${palPicker(ui.color,'swcolor')}
+      <div class="hint">Logót a Beállításokban tölthetsz fel.</div>`;
+    else if(st===2) body = `<h2>Bérlet és árak</h2><p class="sub">Ebből számolja az app a hátralévő alkalmakat és a bevételt. Ha még nem tudod, hagyd üresen.</p>
+      <label>Hány alkalmas a bérlet?</label><input id="s-size" inputmode="numeric" value="${esc(ui.size)}" placeholder="pl. 10">
+      <label>Bérlet ára, Ft</label><input id="s-pack" inputmode="numeric" value="${esc(ui.pack)}" placeholder="pl. 40000">
+      <label>1 alkalom ára, Ft</label><input id="s-single" inputmode="numeric" value="${esc(ui.single)}" placeholder="pl. 6000">
+      <label>Érvényesség (nap, az első alkalomtól)</label><input id="s-days" inputmode="numeric" value="${esc(ui.days)}" placeholder="üresen hagyva: nem jár le">`;
+    else body = `<h2>Kész is vagy</h2><p class="sub">A következő lépések:</p>
+      <ol class="todo"><li><b>Naptár</b> fül → „+ Új időpontok”: add meg a heti fix edzésidőpontjaidat.</li>
+      <li><b>Vendégek</b> fül → „+ Új vendég”: vedd fel a vendégeidet, és oszd be őket az időpontokra.</li>
+      <li>Hetente egyszer <b>Mentés fájlba</b> (Beállítások). Az adatok csak ezen a telefonon vannak, és az app emlékeztet is.</li></ol>
+      ${installWarn()}`;
+    m.innerHTML = `<div class="modal"><div class="sheet">${dots}${body}
+      <div class="btns">${st===1 ? '<button data-a="setupskip">Kihagyom</button>' : '<button data-a="setupback">Vissza</button>'}<button class="ok" data-a="${st<3 ? 'setupnext' : 'setupdone'}">${st<3 ? 'Tovább' : 'Kezdés'}</button></div></div></div>`;
+  } else if(ui.type === 'price'){
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>${ui.first ? 'Árak megadása' : 'Árak módosítása'}</h2>
+      <label>Hány alkalmas a bérlet?</label><input id="p-size" inputmode="numeric" value="${esc(ui.size)}" placeholder="pl. 10">
+      <label>Bérlet ára, Ft</label><input id="p-pack" inputmode="numeric" value="${esc(ui.pack)}" placeholder="pl. 40000">
+      <div class="hint">Egy edzés a bérlet árának egy alkalomra eső részét éri.</div>
+      <label>Bérlet érvényessége (nap, az első alkalomtól)</label><input id="p-days" inputmode="numeric" value="${esc(ui.days)}" placeholder="üresen hagyva: nem jár le">
+      <label>1 alkalom ára, Ft</label><input id="p-single" inputmode="numeric" value="${esc(ui.single)}" placeholder="pl. 6000">
+      ${ui.first ? '<div class="hint">Az első ár minden korábbi edzésre is érvényes.</div>' : `<label>Érvényes ettől</label>${dateField('p-from',ui.from)}
+        <div class="hint">A már rögzített (megtörtént) edzések értéke nem változik. Az új ár csak a tervezett és a későbbi edzésekre vonatkozik.</div>`}
+      <div class="btns"><button data-a="close">Mégse</button><button class="ok" data-a="saveprice">Árak mentése</button></div></div></div>`;
+  } else if(ui.type === 'off'){
+    const af = ui.id ? affected({from:ui.from, to:ui.to, t1:ui.part?ui.t1:null, t2:ui.part?ui.t2:null}) : null;
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>${ui.id ? 'Szabadság / betegség szerkesztése' : 'Szabadság / betegség'}</h2>
+      <div class="hint" style="margin:0 0 8px">Ezeken a napokon (vagy órákban) nem lesz edzés. A foglalásokat az app nem törli, csak narancssárgán jelzi az érintett alkalmakat. A bérletből nem vonódik le alkalom, a tervezett bevételből kiesik.</div>
+      <label>Kezdete</label>${dateField('f-from',ui.from)}
+      <label>Vége (az utolsó nap is beleszámít)</label>${dateField('f-to',ui.to)}
+      <label class="chk"><input type="checkbox" id="f-part" data-a="offpart" ${ui.part ? 'checked' : ''}><span>Nem egész nap</span></label>
+      ${ui.part ? `<div class="row" style="margin-top:8px"><div class="grow"><label style="margin-top:0">Ettől</label><input type="time" id="f-t1" value="${esc(ui.t1||'')}"></div><div class="grow"><label style="margin-top:0">Eddig</label><input type="time" id="f-t2" value="${esc(ui.t2||'')}"></div></div><div class="hint">Minden kiválasztott napon csak az ebbe az idősávba eső időpontok maradnak el.</div>` : ''}
+      <label>Megjegyzés</label><input id="f-note" value="${esc(ui.note)}" placeholder="pl. szabadság, beteg" autocomplete="off">
+      ${af ? `<div class="card" style="margin-top:12px"><b>Érintett: ${af.bookings} foglalás</b>${af.names.length ? `<div class="sub" style="margin-top:4px">${af.names.map(esc).join(', ')}</div>` : ''}</div>` : ''}
+      <div class="btns">${ui.id ? '<button class="del" data-a="deloff">Szabadság törlése</button>' : ''}<button data-a="close">Mégse</button><button class="ok" data-a="saveoff">Szabadság mentése</button></div></div></div>`;
+  } else if(ui.type === 'newslot'){
+    const rows = ui.rows.map((r,i) => `<div class="card">
+      <div class="row"><input type="time" id="r-t-${i}" value="${r.time}" style="flex:1">
+        <select id="r-d-${i}" style="flex:1">${DURS.map(d => `<option value="${d[0]}" ${r.dur===d[0]?'selected':''}>${d[1]}</option>`).join('')}</select>
+        ${ui.rows.length>1 ? `<button class="mini" data-a="rrm" data-i="${i}" aria-label="Sor törlése">✕</button>` : ''}</div>
+      <div class="chips" style="margin-top:12px;gap:8px">${DOWS.map((d,k) => `<button type="button" class="chip ${r.days.includes(k+1)?'on':''}" style="padding:8px 12px;font-size:14px" data-a="rday" data-i="${i}" data-k="${k+1}">${d}</button>`).join('')}</div>
+      <div class="minis"><button class="mini" data-a="rpre" data-i="${i}" data-p="wd">H–P</button><button class="mini" data-a="rpre" data-i="${i}" data-p="all">Minden nap</button><button class="mini" data-a="rpre" data-i="${i}" data-p="none">Egyik nap sem</button></div></div>`).join('');
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>Új időpontok</h2>
+      <div class="hint" style="margin:0 0 12px">Soronként egy kezdési idő, időtartam, és azok a napok, amikor van ilyen időpont. Az üres sorokat kihagyja.</div>
+      ${rows}
+      <button class="mini" data-a="radd" style="width:100%;margin-top:4px">+ Újabb sor</button>
+      <div class="btns"><button data-a="close">Mégse</button><button class="ok" data-a="saveslot">Időpontok mentése</button></div></div></div>`;
+  } else if(ui.type === 'editslot'){
+    const s = db.slots.find(x => x.id===ui.slotId);
+    m.innerHTML = `<div class="modal"><div class="sheet"><h2>Időpont módosítása</h2>
+      <div class="sub" style="margin:-8px 0 8px">${DOW[s.dow-1]} · érvényes ${md(ui.date)}-tól</div>
+      <div class="row"><input type="time" id="e-t" value="${s.time}" style="flex:1"><select id="e-d" style="flex:1">${DURS.map(d => `<option value="${d[0]}" ${(s.dur||60)===d[0]?'selected':''}>${d[1]}</option>`).join('')}</select></div>
+      <div class="hint">A módosítás ettől a naptól minden hétre érvényes. A korábbi napok (edzések, lemondások) változatlanok maradnak. A fix vendégek és a várólista átkerülnek.</div>
+      <div class="btns"><button data-a="slot" data-s="${s.id}" data-d="${ui.date}">Mégse</button><button class="ok" data-a="saveeditslot">Időpont mentése</button></div></div></div>`;
+  } else if(ui.type === 'slot'){
+    const slot = db.slots.find(s => s.id===ui.slotId);
+    if(!slot){ ui=null; m.innerHTML=''; return; }
+    if(ui.done){
+      const d = ui.done, c = db.clients.find(x => x.id===d.cid);
+      m.innerHTML = `<div class="modal"><div class="sheet"><h2>${d.edit ? 'Edzés részletei' : 'Mit edzettek?'}</h2>
+        <div class="sub" style="margin:-8px 0 8px">${esc(c.name)} · ${md(ui.date)}</div>
+        <label>Izomcsoport</label><div class="chips">${[...TAGS, ...d.tags.filter(t => !TAGS.includes(t))].map(t => `<button type="button" class="chip ${d.tags.includes(t)?'on':''} ${t==='egyéb'?'oth':''}" data-a="dtag" data-t="${t}">${t}</button>`).join('')}</div>
+        ${d.tags.includes('egyéb') ? '<div class="hint oth">Egyéb esetén írd le a megjegyzésben, mi történt és miért.</div>' : ''}
+        <label>Testsúly (kg, nem kötelező)</label><input id="d-w" inputmode="decimal" placeholder="pl. 91,5" value="${esc(d.weight)}">
+        <label>Megjegyzés (nem kötelező)</label><input id="d-note" value="${esc(d.note)}" autocomplete="off">
+        ${(typeOf(c)==='trial' || d.trial) ? `<label>Kifizette?</label><div class="chips">${[['','Még nem'],['atutalas','Átutalás'],['keszpenz','Készpénz']].map(([k,l]) => `<button type="button" class="chip ${(d.pay||'')===k?'on':''}" data-a="dpay" data-k="${k}">${l}</button>`).join('')}</div>` : ''}
+        <div class="btns"><button data-a="dcancel">Mégse</button>${d.edit ? '' : '<button data-a="dskip">Részletek nélkül</button>'}<button class="ok" data-a="dsave">Edzés mentése</button></div></div></div>`;
+      return;
+    }
+    const date = ui.date, at = attendees(slot,date), n = at.filter(a=>!a.skipped).length;
+    const rows = at.map(a => {
+      const c = db.clients.find(x=>x.id===a.clientId);
+      const key = sessKey(slot.id,c.id,date), ds = doneOf(c,key,date);
+      let st = '', bt = '';
+      if(ds){
+        st = '<span class="pill">✓ megtartva</span>';
+        bt = `<button class="mini" data-a="ddetail" data-c="${c.id}">Részletek</button>` + (ds.ref===key ? `<button class="mini" data-a="undone" data-c="${c.id}">Visszavonás</button>` : `<span class="sub">a vendégnél már rögzítve</span>`);
+      } else if(a.skipped){
+        const lost = c.sessions.some(x => x.ref===key && x.lost);
+        st = lost ? '<span class="pill low">lemondta &lt;24 óra · elveszett</span>' : '<span class="pill low">lemondta</span>';
+        bt = `<button class="mini" data-a="unskip" data-c="${c.id}">Mégis jön</button>`
+           + (lost ? `<button class="mini" data-a="unlate" data-c="${c.id}">Nem késői (visszaadom)</button>` : `<button class="mini" data-a="late" data-c="${c.id}">Késői volt (levonom)</button>`)
+           + `<button class="mini" data-a="endfix" data-c="${c.id}">Lemondás: végleg</button>`;
+      } else if(a.kind==='fix'){
+        bt = `${ui.date<=today() ? `<button class="mini ok" data-a="done" data-c="${c.id}">✓ Megtartva</button>` : ''}<button class="mini" data-a="skip" data-c="${c.id}">Lemondás: egyszeri</button><button class="mini" data-a="endfix" data-c="${c.id}">Lemondás: végleg</button>`;
+      } else {
+        st = '<span class="pill zero">egyszeri</span>';
+        bt = `${ui.date<=today() ? `<button class="mini ok" data-a="done" data-c="${c.id}">✓ Megtartva</button>` : ''}<button class="mini" data-a="rmextra" data-c="${c.id}">Törlés</button>`;
+      }
+      const det = ds ? [(ds.tags||[]).join(', '), ds.weight!=null ? String(ds.weight).replace('.',',')+' kg' : '', ds.note].filter(Boolean).join(' · ') : '';
+      const pd = payDue(c);
+      return `<div class="card"><div class="row"><b class="grow">${esc(c.name)}</b>${pd ? '<span class="pill pay">fizetésre vár</span>' : ''}${st}</div>${det ? `<div class="sub" style="margin-top:4px">${esc(det)}</div>` : ''}<div class="minis">${bt}</div></div>`;
+    }).join('');
+    const cand = activeClients().filter(c => !at.some(a => a.clientId===c.id)).sort((a,b)=>a.name.localeCompare(b.name,'hu'));
+    const addBox = !activeClients().length ? `<div class="hint">Előbb vegyél fel vendéget a Vendégek fülön.</div>`
+      : !cand.length ? `<div class="hint">Minden vendég szerepel már ezen az alkalmon.</div>`
+      : `<label>Vendég hozzáadása</label>
+         <select id="f-cl">${cand.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+         <div class="minis"><button class="mini ok" data-a="addone">Csak ezen a napon</button><button class="mini" data-a="addfix">Fix, hetente ettől a naptól</button></div>
+         ${n>=capN() ? `<div class="hint">Ez az alkalom most tele van (${n}/${capN()}).</div>`:''}`;
+    const wl = waitFor(slot,date);
+    const waitBox = wl.length ? `<div class="grp">Várólista (${wl.length})</div>` + wl.map(w => {
+      const c = db.clients.find(x => x.id===w.clientId), fx = w.fix.includes(slot.id);
+      return `<div class="card"><div class="row"><b class="grow">${esc(c.name)}</b><span class="pill zero">${fx ? 'fix helyet kér' : 'beugró'}</span></div>
+        <div class="sub">${c.phone ? telLink(c) : 'nincs telefonszám'}</div>${w.note ? `<div class="sub">${esc(w.note)}</div>` : ''}
+        <div class="minis"><button class="mini ok" data-a="wonce" data-w="${w.id}">Beteszem erre az alkalomra</button>${fx ? `<button class="mini" data-a="wfixin" data-w="${w.id}">Beteszem fixen</button>` : ''}</div></div>`;
+    }).join('') : '';
+    m.innerHTML = `<div class="modal"><div class="sheet">
+      <div class="row"><h2 class="grow">${DOW[slot.dow-1]} ${md(date)} <span style="white-space:nowrap">· ${slot.time}–${endTime(slot)}</span></h2>${baseOcc(slot,date)!==n ? `<span class="sub">alap ${baseOcc(slot,date)}/${capN()}</span>` : ''}${occPill(n)}</div>
+      ${offAt(slot,date) ? `<div class="warn offw">Ez az alkalom elmarad: ${esc(offAt(slot,date).note || 'szabadság / betegség')}${offAt(slot,date).t1 ? ' ('+offAt(slot,date).t1+'–'+offAt(slot,date).t2+')' : ''}</div>` : ''}
+      ${rows || '<div class="empty" style="padding:16px">Üres időpont.</div>'}
+      ${waitBox}
+      ${addBox}
+      <div class="btns"><button class="del" data-a="delslot">Időpont törlése</button>${date>=today() ? '<button data-a="editslot">Módosítás</button>' : ''}<button data-a="close">Bezárás</button></div>
+    </div></div>`;
+  }
+}
+
+function readOffForm(){
+  const g = id => document.getElementById(id);
+  if(g('f-from')) ui.from = g('f-from').value; if(g('f-to')) ui.to = g('f-to').value; if(g('f-note')) ui.note = g('f-note').value;
+  if(g('f-t1')) ui.t1 = g('f-t1').value; if(g('f-t2')) ui.t2 = g('f-t2').value;
+}
+function readRows(){
+  ui.rows.forEach((r,i) => {
+    const t = document.getElementById('r-t-'+i), d = document.getElementById('r-d-'+i);
+    if(t) r.time = t.value;
+    if(d) r.dur = +d.value;
+  });
+}
+function readSessForm(){
+  ui.s.date = document.getElementById('f-date').value || today();
+  ui.s.note = document.getElementById('f-note').value.trim();
+  const w = document.getElementById('f-w').value.trim().replace(',','.');
+  ui.s.weight = w==='' ? null : (isFinite(parseFloat(w)) ? Math.round(parseFloat(w)*10)/10 : null);
+  const iv = document.getElementById('f-sinv'); if(iv && ui.s.paid){ if(iv.checked) ui.s.paid.inv = true; else delete ui.s.paid.inv; }
+}
+
+function removeClientData(id){
+  db.members = db.members.filter(x => x.clientId!==id);
+  db.skips = db.skips.filter(x => x.clientId!==id);
+  db.extras = db.extras.filter(x => x.clientId!==id);
+}
+
+/* reversible deletion: do it at once, offer undo in the toast instead of asking first */
+function undoable(msg, change){
+  const snap = JSON.stringify(db);
+  change(); save(); render();
+  toast(msg, () => { db = normalize(JSON.parse(snap)); save(); render(); toast('Visszaállítva'); });
+}
+/* required fields are checked when the user leaves them (not while typing) */
+document.addEventListener('focusout', e => {
+  const f = e.target; if(!f.getAttribute || !f.getAttribute('data-req')) return;
+  if(!f.value.trim() && f._touched) bad(f.getAttribute('data-req'), f.id);
+});
+document.addEventListener('keydown', e => { if(e.target && e.target.getAttribute && e.target.getAttribute('data-req')) e.target._touched = true; }, true);
+/* Back button: one history entry while the user is away from the start screen; Back closes the top overlay or goes up a level */
+const atRoot = () => !dp && !dlg && !ui && view==='list';
+function syncHistory(){ if(typeof history==='undefined' || !history.pushState) return; if(!atRoot() && !(history.state && history.state.edzo)) history.pushState({edzo:1}, ''); }
+window.addEventListener('popstate', () => {
+  if(dp){ dp = null; renderDp(); }
+  else if(dlg){ dlg = null; showDlg(); }
+  else if(ui){ const L = document.getElementById('modal'); if(L.firstElementChild) dismiss(L, false); if(ui) { ui = null; render(); } }
+  else if(view!=='list'){ view = 'list'; openSec = {}; render(); window.scrollTo(0,0); }
+  syncHistory();
+});
+let downT = null;
+document.addEventListener('pointerdown', e => { downT = e.target; });
+document.addEventListener('keydown', e => {
+  const top = topLayer(); if(!top) return;
+  if(e.key==='Escape'){ e.preventDefault(); dismiss(top, false); return; }
+  if(e.key!=='Tab') return;   /* keep keyboard focus inside the open overlay */
+  const f = [...top.querySelectorAll('button:not(:disabled),input:not([type=hidden]),select,textarea,a[href]')].filter(x => x.offsetParent!==null);
+  if(!f.length) return;
+  const first = f[0], last = f[f.length-1], inside = top.contains(document.activeElement);
+  if(e.shiftKey && (!inside || document.activeElement===first || document.activeElement===top.querySelector('.sheet'))){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && (!inside || document.activeElement===last)){ e.preventDefault(); first.focus(); }
+});
+document.addEventListener('input', e => {
+  const m = document.getElementById('modal'); if(m.contains(e.target)) m._dirty = true;
+  if(e.target.getAttribute && e.target.getAttribute('aria-invalid')) clearErr();
+});
+document.addEventListener('click', e => {
+  const t = e.target;
+  if(t.classList && t.classList.contains('modal') && !t.classList.contains('out') && downT===t){ dismiss(t.parentElement, true); return; }
+  const b = t.closest('[data-a]');
+  if(wSel!=null && (!b || b.dataset.a!=='wpt')){ wSel = null; if(!b){ render(); return; } }
+  if(!b) return;
+  const a = b.dataset.a, id = b.dataset.id, cid = b.dataset.c;
+  tapSel = selOf(b);
+  if(a==='undo'){ const f = toastUndo; hideToast(); if(f) f(); return; }
+  if(toastUndo) hideToast();
+  if(a==='dlgyes'){ const f = dlg && dlg.yes; const late = dlg && dlg.check ? !!document.getElementById('dlg-chk').checked : undefined; dlg = null; showDlg(); if(f) f(late); return; }
+  if(a==='dlgno'){ dlg = null; showDlg(); return; }
+  if(a==='dlgopt'){ const o = dlg && dlg.opts && dlg.opts[+b.dataset.i]; dlg = null; showDlg(); if(o && o.f) o.f(); return; }
+  if(a==='pickdate'){ const h = document.getElementById(b.dataset.for); const v = (h && h.value) || today(); dp = {for:b.dataset.for, ym:v.slice(0,7), sel:h && h.value, max:b.dataset.max || ''}; renderDp(); return; }
+  if(a==='dpnav'){ dp.ym = addMonths(dp.ym, +b.dataset.n); renderDp(); return; }
+  if(a==='dppick'){ setDate(dp.for, b.dataset.d); dp = null; renderDp(); return; }
+  if(a==='dpset'){ setDate(dp.for, b.dataset.d); dp = null; renderDp(); return; }
+  if(a==='dpclose'){ dp = null; renderDp(); return; }
+  const cur = () => db.clients.find(x => x.id === view);
+  const slot = () => ui && db.slots.find(s => s.id===ui.slotId);
+
+  if(a==='tab'){ tab=b.dataset.t; ui=null; render(); window.scrollTo(0,0); }
+  else if(a==='settings'){ view='settings'; render(); window.scrollTo(0,0); }
+  else if(a==='back'){ view='list'; openSec={}; render(); window.scrollTo(0,0); }
+  else if(a==='open'){ view=id; openSec={}; wSel=null; render(); window.scrollTo(0,0); }
+  else if(a==='wpt'){ const i = +b.dataset.i; wSel = wSel===i ? null : i; render(); }
+  else if(a==='sec'){ const k = b.dataset.k; openSec[k] = !secOpen(k, b.dataset.def==='1'); render(); }
+  else if(a==='newclient'){ ui={type:'client',name:'',phone:'',ctype:'pack',last:false,strength:null}; render(); }
+  else if(a==='editclient'){ const c=db.clients.find(x=>x.id===id); ui={type:'client',id,name:c.name,phone:c.phone||'',ctype:typeOf(c),last:!!c.last,strength:c.strength||null}; render(); }
+  else if(a==='str'){ readClientForm(); const v=+b.dataset.v; ui.strength = ui.strength===v ? null : v; renderModal(); }
+  else if(a==='sort'){
+    const k = b.dataset.k;
+    if(db.sort && db.sort.by===k) db.sort.dir = db.sort.dir==='asc' ? 'desc' : 'asc';
+    else db.sort = {by:k, dir: k==='name' ? 'asc' : 'desc'};
+    save(); render();
+  }
+  else if(a==='ctype'){
+    readClientForm(); const t=b.dataset.t;
+    if(t!==ui.ctype) ui.ctype = t;
+    renderModal();
+  }
+  else if(a==='saveclient'){
+    readClientForm();
+    const n = ui.name.trim(); if(!n) return bad('Add meg a vendég nevét.', 'f-name');
+    const c = ui.id ? db.clients.find(x=>x.id===ui.id) : {id:uid(), name:n, sessions:[]};
+    c.name = n; c.type = ui.ctype;
+    const phn = (ui.phone||'').replace(/[^\d+\-()\/. ]/g,'').trim().slice(0,30); if(phn) c.phone = phn; else delete c.phone;
+    if(ui.ctype==='trial' || c.size===1) delete c.size;
+    if(ui.ctype==='pack' && ui.last){
+      if(!c.last){ const sz = sizeOf(c); c.lastEnd = (Math.floor(usedSessions(c).length/sz)+1)*sz; }
+      c.last = true;
+    } else { delete c.last; delete c.lastEnd; }
+    if(ui.strength) c.strength = ui.strength; else delete c.strength;
+    if(!ui.id) db.clients.push(c);
+    const msg = ui.id ? 'Vendég mentve' : 'Vendég felvéve';
+    save(); ui=null; render(); toast(msg);
+  }
+  else if(a==='delclient'){
+    const c = db.clients.find(x=>x.id===ui.id);
+    const keep = c.sessions.length || (c.pays||[]).length;
+    ask(keep ? `Törlöd: ${c.name}? A név, telefonszám, súly, megjegyzések és a beosztás törlődik. Az edzések és a fizetések névtelenül megmaradnak, hogy a bevétel ne változzon.` : `Törlöd: ${c.name}?`, () => {
+      removeClientData(c.id); db.wait = (db.wait||[]).filter(w => w.clientId!==c.id);
+      if(!keep) db.clients = db.clients.filter(x => x.id!==c.id);
+      else { c.name = 'Törölt vendég'; delete c.phone; delete c.strength; c.anon = true; c.sessions.forEach(x => { x.weight = null; x.note = ''; x.tags = []; }); }
+      save(); ui=null; view='list'; render(); toast('Vendég törölve');
+    }, null, {label:'Vendég törlése', danger:true});
+  }
+  else if(a==='newsess'){
+    const c = cur(), hit = openSession(c);
+    const arch = () => { ui = {type:'sess', s:{date:archMax(), tags:[], weight:null, note:''}}; render(); };
+    if(hit){ ui = {type:'slot', slotId:hit.slot.id, date:hit.date, quick:true, done:{cid:c.id, tags:[], weight:'', note:''}}; render(); }
+    else if(!db.calStart) arch();
+    else choose(`${c.name} nem szerepel a naptárban az elmúlt napokban. Az új edzést a Naptárban rögzítsd: koppints az időpontra, és add hozzá egyszeri alkalomként.`,
+      [{label:'Naptár megnyitása', ok:true, f:() => { tab = 'cal'; view = 'list'; calWeek = null; window.scrollTo(0,0); render(); }},
+       {label:`Régi edzés pótlása (legkésőbb ${md(archMax())})`, f:arch}, {label:'Mégse'}]);
+  }
+  else if(a==='editsess'){ const s = cur().sessions.find(x=>x.id===id); ui={type:'sess',id,s:{...s,tags:[...(s.tags||[])]}}; render(); }
+  else if(a==='spay'){ readSessForm(); const k = b.dataset.k; if(k) ui.s.paid = {date: (ui.s.paid && ui.s.paid.date) || today(), method:k, ...(ui.s.paid && ui.s.paid.inv ? {inv:true} : {})}; else delete ui.s.paid; renderModal(); }
+  else if(a==='tag'){ readSessForm(); const t=b.dataset.t, i=ui.s.tags.indexOf(t); i>=0?ui.s.tags.splice(i,1):ui.s.tags.push(t); renderModal(); }
+  else if(a==='savesess'){
+    readSessForm(); const c = cur();
+    const orig = ui.id && c.sessions.find(x => x.id===ui.id);
+    if(!ui.s.ref && ui.s.date > archMax() && !(orig && orig.date===ui.s.date)) return bad(`Kézzel legkésőbb ${md(archMax())} dátumú edzést rögzíthetsz. Ennél újabb alkalmat a Naptárban rögzíts.`, 'f-date-btn');
+    if(orig && orig.ref) ui.s.date = orig.date;
+    if(ui.id){ const i = c.sessions.findIndex(x=>x.id===ui.id); c.sessions[i] = {...ui.s, id:ui.id}; }
+    else c.sessions.push({...ui.s, id:uid(), ...(typeOf(c)==='trial' ? {trial:true} : {})});
+    save(); ui=null; render(); toast('Edzés mentve');
+  }
+  else if(a==='delsess'){ const sid = ui.id, c = cur(); ui = null; undoable('Edzés törölve', () => { c.sessions = c.sessions.filter(x=>x.id!==sid); }); }
+  else if(a==='close'){ ui=null; render(); }
+  else if(a==='export'){ exportFile(); }
+  else if(a==='swcolor'){ readSetupForm(); if(PAL[b.dataset.k]) ui.color = b.dataset.k; renderModal(); }
+  else if(a==='setupnext'){ readSetupForm(); if(ui.step===2){ const e = setupPriceError(); if(e) return bad(e); } ui.step++; renderModal(); }
+  else if(a==='setupback'){ readSetupForm(); ui.step--; renderModal(); }
+  else if(a==='setupskip'){ db.cfg.setupDone = true; save(); ui = null; render(); }
+  else if(a==='setupdone'){ finishSetup(); }
+  else if(a==='mode'){ if(MODES.some(m => m[0]===b.dataset.k)){ db.cfg.mode = b.dataset.k; save(); applyBrand(); render(); } }
+  else if(a==='clearfilter'){ payOnly = false; idleOnly = false; render(); }
+  else if(a==='brcolor'){ if(PAL[b.dataset.k]){ db.cfg.brand.color = b.dataset.k; save(); applyBrand(); render(); } }
+  else if(a==='brlogodel'){ undoable('Logó törölve', () => { db.cfg.brand.logo = ''; }); }
+  else if(a==='undoimp'){ undoImport(); }
+  else if(a==='wipe'){ ask('Biztosan törlöd az ÖSSZES adatot (vendégek, naptár, árak, szabadság)?', () => ask('Utolsó megerősítés: a törlés nem vonható vissza. Készítettél mentést?', () => { const cfg = db.cfg; db = normalize({clients:[], lastExport:null, cfg}); save(); view='list'; tab='clients'; render(); }, null, {label:'Minden adat törlése', danger:true}), null, {label:'Tovább'}); }
+
+  /* naptár */
+  else if(a==='wk'){ const n=+b.dataset.n; calWeek = n===0 ? mondayOf(today()) : addDays(calWeek||mondayOf(today()), 7*n); render(); window.scrollTo(0,0); }
+  else if(a==='newslot'){ ui={type:'newslot',rows:[0,1,2,3].map(() => ({time:'',dur:60,days:[]}))}; render(); }
+  else if(a==='radd'){ readRows(); ui.rows.push({time:'',dur:60,days:[]}); renderModal(); }
+  else if(a==='rrm'){ readRows(); ui.rows.splice(+b.dataset.i,1); renderModal(); }
+  else if(a==='rday'){ readRows(); const r=ui.rows[+b.dataset.i], k=+b.dataset.k, j=r.days.indexOf(k); if(j>=0) r.days.splice(j,1); else r.days.push(k); renderModal(); }
+  else if(a==='rpre'){ readRows(); const r=ui.rows[+b.dataset.i], pr=b.dataset.p; r.days = pr==='wd' ? [1,2,3,4,5] : pr==='all' ? [1,2,3,4,5,6,7] : []; renderModal(); }
+  else if(a==='saveslot'){
+    readRows();
+    const filled = ui.rows.filter(r => r.time || r.days.length);
+    if(filled.some(r => !r.time || !r.days.length)) return bad('Van olyan sor, ahol hiányzik a kezdési idő vagy a nap. Töltsd ki, vagy töröld a sort.');
+    if(!filled.length) return bad('Adj meg legalább egy kezdési időt és egy napot.');
+    let add = 0, skip = 0;
+    filled.forEach(r => r.days.forEach(dow => {
+      if(db.slots.some(s => s.dow===dow && s.time===r.time && (!s.to || s.to>=today()))) skip++;
+      else { db.slots.push({id:uid(), dow, time:r.time, dur:r.dur, ...(db.calStart && db.calStart<today() ? {from:today()} : {})}); add++; }
+    }));
+    if(add && !db.calStart) db.calStart = today();
+    save(); ui=null; render();
+    if(skip) note(`${add} új időpont felvéve, ${skip} már létezett, azt kihagytam.`); else toast(`${add} időpont felvéve`);
+  }
+  else if(a==='rm'){
+    const cur = today().slice(0,7), n = +b.dataset.n, nx = addMonths(cur,1);
+    const earliest = db.clients.flatMap(c => c.sessions.map(x => x.date.slice(0,7))).concat([cur]).sort()[0];
+    revMonth = n===0 ? cur : addMonths(revMonth||cur, n);
+    if(revMonth > nx) revMonth = nx;
+    if(revMonth < earliest) revMonth = earliest;
+    render(); window.scrollTo(0,0);
+  }
+  else if(a==='editprice'){
+    const p = db.prices.length ? (priceAt(today()) || db.prices[0]) : null;
+    ui = {type:'price', first:!db.prices.length, pack:p?String(p.pack):'', single:p?String(p.single):'', size:String((p && p.size) || PACK), days:db.cfg.packDays ? String(db.cfg.packDays) : '', from:today()}; render();
+  }
+  else if(a==='saveprice'){
+    const pack = parseMoney(document.getElementById('p-pack').value), single = parseMoney(document.getElementById('p-single').value);
+    const size = parseMoney(document.getElementById('p-size').value), days = parseMoney(document.getElementById('p-days').value);
+    if(pack===null || single===null) return bad('Adj meg mindkét árat számokkal (Ft).', pack===null ? 'p-pack' : 'p-single');
+    if(size===null || size<1 || size>100) return bad('A bérlet alkalomszáma 1 és 100 között legyen.', 'p-size');
+    if(days!==null && days>730) return bad('Az érvényesség legfeljebb 730 nap lehet.', 'p-days');
+    db.cfg.packDays = days || 0;
+    freezeSizes(size);
+    let from = '1970-01-01';
+    if(!ui.first){
+      from = document.getElementById('p-from').value || today();
+      /* a már rögzített edzések értékét befagyasztjuk a régi árral */
+      db.clients.forEach(c => { const vals = sessionValues(c); c.sessions.forEach(x => { if(x.val===undefined && vals.has(x.id)) x.val = vals.get(x.id); }); });
+    }
+    db.prices = db.prices.filter(p => p.from!==from);
+    db.prices.push({from, pack, single, ...(size!==PACK ? {size} : {})});
+    db.prices.sort((x,y) => x.from.localeCompare(y.from));
+    save(); ui=null; render(); toast('Árak mentve');
+  }
+  else if(a==='newoff'){ ui={type:'off', from:today(), to:today(), note:'', part:false, t1:'', t2:''}; render(); }
+  else if(a==='editoff'){ const o=db.offs.find(x=>x.id===id); ui={type:'off', id, from:o.from, to:o.to, note:o.note||'', part:!!o.t1, t1:o.t1||'', t2:o.t2||''}; render(); }
+  else if(a==='offpart'){ readOffForm(); ui.part = !!b.checked; renderModal(); }
+  else if(a==='saveoff'){
+    readOffForm(); const {from, to} = ui, nt = ui.note.trim();
+    if(!from || !to) return bad('Add meg a kezdő és a záró dátumot.', from ? 'f-to-btn' : 'f-from-btn');
+    if(to < from) return bad('A vége nem lehet korábbi, mint a kezdete.', 'f-to-btn');
+    if(ui.part && (!ui.t1 || !ui.t2 || ui.t1 >= ui.t2)) return bad('Add meg az idősávot: a kezdete legyen korábbi, mint a vége.');
+    const tt = ui.part ? {t1:ui.t1, t2:ui.t2} : {};
+    if(ui.id){ const o = db.offs.find(x=>x.id===ui.id); o.from=from; o.to=to; o.note=nt; delete o.t1; delete o.t2; Object.assign(o, tt); }
+    else db.offs.push({id:uid(), from, to, note:nt, ...tt});
+    save(); ui=null; render();
+    ask('Szabadság mentve. Készítesz most biztonsági mentést?', () => exportFile(), null, {label:'Mentés most'});
+  }
+  else if(a==='deloff'){
+    const oid = ui.id;
+    ui = null; undoable('Szabadság törölve', () => { db.offs = db.offs.filter(x=>x.id!==oid); });
+  }
+  else if(a==='slot'){ ui={type:'slot', slotId:b.dataset.s, date:b.dataset.d}; render(); }
+  else if(a==='calinfo'){ info(legendHtml()); }
+  else if(a==='payfilter'){ payOnly = !payOnly; render(); }
+  else if(a==='idlefilter'){ idleOnly = !idleOnly; render(); }
+  else if(a==='share'){ const c = cur(); if(c) shareSummary(c); }
+  else if(a==='newpay'){ ui={type:'pay', cid:view, pack:+b.dataset.p, date:today(), method:lastMethod(cur())}; render(); }
+  else if(a==='editpay'){ const c=cur(), pay=(c.pays||[]).find(x=>x.pack===+b.dataset.p); if(!pay) return; ui={type:'pay', cid:c.id, pack:pay.pack, id:pay.id, date:pay.date, method:pay.method, inv:!!pay.inv}; render(); }
+  else if(a==='paym'){ readPayForm(); ui.method = b.dataset.k; renderModal(); }
+  else if(a==='savepay'){
+    readPayForm();
+    if(!ui.method) return bad('Válaszd ki, hogyan fizetett.');
+    if(ui.date > today()) return bad('A fizetés dátuma nem lehet jövőbeli.', 'f-pdate-btn');
+    const c = db.clients.find(x=>x.id===ui.cid); c.pays = c.pays || [];
+    c.pays = c.pays.filter(x => x.pack!==ui.pack && x.id!==ui.id);
+    c.pays.push({id:ui.id || uid(), pack:ui.pack, date:ui.date, method:ui.method, ...(ui.inv ? {inv:true} : {})});
+    save(); ui=null; render(); toast('Fizetés rögzítve');
+  }
+  else if(a==='delpay'){ const pid = ui.id, c = db.clients.find(x=>x.id===ui.cid); ui = null; undoable('Fizetés visszavonva', () => { c.pays = (c.pays||[]).filter(x=>x.id!==pid); }); }
+  else if(a==='newwait'){
+    const cands = activeClients().filter(c => !db.wait.some(x => x.clientId===c.id)).sort((a,b) => a.name.localeCompare(b.name,'hu'));
+    if(!cands.length) return note('Minden vendég már a várólistán van, vagy még nincs vendég. Új vendéget a Vendégek fülön vehetsz fel.');
+    ui={type:'wait', w:{clientId:cands[0].id, fix:[], flex:[], note:''}}; render();
+  }
+  else if(a==='editwait'){ const w = db.wait.find(x=>x.id===id); if(!w) return; ui={type:'wait', id, w:{clientId:w.clientId, fix:[...w.fix], flex:[...w.flex], note:w.note||''}}; render(); }
+  else if(a==='wfix' || a==='wflex'){
+    readWaitForm(); const sid = b.dataset.s, w = ui.w, me = a==='wfix' ? 'fix' : 'flex', other = a==='wfix' ? 'flex' : 'fix';
+    const i = w[me].indexOf(sid); if(i>=0) w[me].splice(i,1); else { w[me].push(sid); w[other] = w[other].filter(x => x!==sid); }
+    renderModal();
+  }
+  else if(a==='savewait'){
+    readWaitForm(); const w = ui.w;
+    if(!db.clients.some(c => c.id===w.clientId)) return bad('Válaszd ki a vendéget.', 'w-cl');
+    const taken = id => db.members.some(m => m.clientId===w.clientId && m.slotId===id && (!m.to || m.to>=today()));
+    const drop = [...w.fix, ...w.flex].filter(taken);
+    w.fix = w.fix.filter(x => !taken(x)); w.flex = w.flex.filter(x => !taken(x));
+    if(!w.fix.length && !w.flex.length) return bad(drop.length ? 'A megjelölt időpontokban a vendég már fix vendég. Jelölj meg másik időpontot.' : 'Jelölj meg legalább egy időpontot.');
+    const old = ui.id && db.wait.find(x => x.id===ui.id);
+    const entry = {id: ui.id || uid(), clientId:w.clientId, fix:w.fix, flex:w.flex, note:w.note.trim(), ts: old ? old.ts : today()};
+    if(old) Object.assign(old, entry); else db.wait.push(entry);
+    save(); ui=null; render();
+    if(drop.length) note('Néhány időpontot kihagytam, mert a vendég ott már fix vendég.'); else toast(old ? 'Mentve' : 'Várólistára került');
+  }
+  else if(a==='delwait'){ const w = db.wait.find(x=>x.id===id); if(!w) return; undoable(`${cname(w.clientId)} lekerült a várólistáról`, () => { db.wait = db.wait.filter(x=>x.id!==id); }); }
+  else if(a==='wonce' || a==='wfixin'){
+    const w = db.wait.find(x=>x.id===b.dataset.w), s = slot(); if(!w || !s) return;
+    const wid = w.id, nm = cname(w.clientId), fix = a==='wfixin';
+    const drop = () => { db.wait = db.wait.filter(x => x.id!==wid); save(); render(); };
+    tryPlace(fix ? 'fix' : 'once', s, ui.date, w.clientId, () => {
+      const e = db.wait.find(x => x.id===wid); if(!e) return;
+      const others = [...e.fix, ...e.flex].filter(x => x!==s.id).length;
+      const only = {label:'Csak ezt az időpontot veszem le', f:() => { e.fix = e.fix.filter(x => x!==s.id); e.flex = e.flex.filter(x => x!==s.id); save(); render(); }};
+      if(!fix) return choose(`${nm} bekerült erre az alkalomra (${md(ui.date)}). Mi legyen a várólistás bejegyzésével?`, others
+        ? [{label:'Marad a várólistán', ok:true}, only, {label:'A teljes bejegyzést törlöm', f:drop}]
+        : [{label:'Marad a várólistán', ok:true}, {label:'Kiveszem a várólistáról', f:drop}]);
+      if(!others){ drop(); return note(`${nm} fixen bekerült (${slotLabel(s)}), és kikerült a várólistáról, mert ez volt az egyetlen kért időpontja.`); }
+      choose(`${nm} fixen bekerült: ${slotLabel(s)}. Mi legyen a várólistás bejegyzésével?`, [{...only, ok:true}, {label:'A teljes bejegyzést törlöm', f:drop}]);
+    });
+  }
+  else if(a==='delslot'){
+    const s = slot(); if(!s) return;
+    const date = ui.date, lab = `${DOW[s.dow-1]} ${s.time}–${endTime(s)}`, hasPast = slotHasData(s, date);
+    const onlyThis = () => {
+      if(hasPast){
+        if(!offAt(s,date)) db.offs.push({id:uid(), from:date, to:date, t1:s.time, t2:endTime(s), note:'elmarad'});
+        save(); render();
+        note(`A ${md(date)} ${s.time} alkalom elmarad. A Szabadság / betegség sávban látszik, onnan visszavonható. A bérletből nem vonódik le, a tervezett bevételből kiesik.`);
+      } else {
+        s.no = [...new Set([...(s.no||[]), date])];
+        db.extras = db.extras.filter(x => !(x.slotId===s.id && x.date===date));
+        db.skips = db.skips.filter(x => !(x.slotId===s.id && x.date===date));
+        save(); ui=null; render();
+      }
+    };
+    const fromHere = () => {
+      if(db.clients.some(c => c.sessions.some(x => x.ref && x.ref.startsWith(s.id+'|') && x.date>=date && !x.lost)))
+        return note(`Ezen a napon vagy később már van megtartottnak jelölt edzés ezen az időponton. Előbb vond vissza, vagy a következő naptól töröld.`);
+      if(!hasPast){
+        db.slots = db.slots.filter(x=>x.id!==s.id);
+        db.members = db.members.filter(x=>x.slotId!==s.id);
+        db.skips = db.skips.filter(x=>x.slotId!==s.id);
+        db.extras = db.extras.filter(x=>x.slotId!==s.id);
+      } else {
+        const prev = addDays(date,-1);
+        s.to = prev; if(s.no){ s.no = s.no.filter(d => d<=prev); if(!s.no.length) delete s.no; }
+        db.members = db.members.filter(m => !(m.slotId===s.id && m.from>=date));
+        db.members.forEach(m => { if(m.slotId===s.id && (!m.to || m.to>prev)) m.to = prev; });
+        db.skips = db.skips.filter(x => !(x.slotId===s.id && x.date>=date));
+        db.extras = db.extras.filter(x => !(x.slotId===s.id && x.date>=date));
+        db.clients.forEach(c => { c.sessions = c.sessions.filter(x => !(x.ref && x.ref.startsWith(s.id+'|') && x.date>=date && x.lost)); });
+      }
+      save(); ui=null; render();
+    };
+    if(date < today()) return choose(`${lab}, ${md(date)}. Múltbeli napon csak ez az egy alkalom vonható vissza; a korábbi adatok zároltak.`, [{label:'Csak ezt az alkalmat', ok:true, f:onlyThis}, {label:'Mégse'}]);
+    choose(`${lab} törlése. Csak ezt az alkalmat (${md(date)}), vagy ettől a naptól az összeset, a foglalásokkal együtt? A korábbi napok és edzések megmaradnak.`,
+      [{label:'Csak ezt az alkalmat', f:onlyThis}, {label:'Ettől a naptól az összeset', cls:'del', f:() => ask(`Biztosan törlöd ${md(date)}-tól az összes ${lab} alkalmat, a fix vendégekkel és foglalásokkal együtt?`, fromHere, null, {label:'Összes törlése', danger:true})}, {label:'Mégse', ok:true}]);
+  }
+  else if(a==='editslot'){ const s = slot(); if(!s) return; ui = {type:'editslot', slotId:s.id, date:ui.date, time:s.time, dur:s.dur||60}; render(); }
+  else if(a==='saveeditslot'){
+    const s = db.slots.find(x => x.id===ui.slotId); if(!s) return;
+    const time = document.getElementById('e-t').value, dur = +document.getElementById('e-d').value, D = ui.date;
+    if(!/^\d{2}:\d{2}$/.test(time)) return bad('Adj meg kezdési időt.', 'e-t');
+    if(time===s.time && dur===(s.dur||60)){ ui = {type:'slot', slotId:s.id, date:D}; return render(); }
+    if(time!==s.time && db.slots.some(x => x.id!==s.id && x.dow===s.dow && x.time===time && (!x.to || x.to>=D)))
+      return bad(`${DOW[s.dow-1]} ${time} időpont már létezik.`, 'e-t');
+    if(!slotHasData(s, D)){ s.time = time; s.dur = dur; save(); ui = {type:'slot', slotId:s.id, date:D}; return render(); }
+    /* zárolás: a régi időpont D előtti napon lezárul, D-től új indul, a fix vendégek, foglalások, várólista átkerülnek */
+    const ns = {id:uid(), dow:s.dow, time, dur, from:D, ...(s.to ? {to:s.to} : {})}, prev = addDays(D,-1);
+    if(s.no){ const keep = s.no.filter(d => d<D), mv = s.no.filter(d => d>=D); if(keep.length) s.no = keep; else delete s.no; if(mv.length) ns.no = mv; }
+    s.to = prev; db.slots.push(ns);
+    db.members.filter(m => m.slotId===s.id && (!m.to || m.to>=D)).forEach(m => {
+      if(m.from>=D) m.slotId = ns.id;
+      else { db.members.push({id:uid(), slotId:ns.id, clientId:m.clientId, from:D, to:m.to||null}); m.to = prev; }
+    });
+    [db.skips, db.extras].forEach(arr => arr.forEach(x => { if(x.slotId===s.id && x.date>=D) x.slotId = ns.id; }));
+    db.clients.forEach(c => c.sessions.forEach(x => { if(x.ref && x.ref.startsWith(s.id+'|') && x.date>=D) x.ref = ns.id+'|'+c.id+'|'+x.date; }));
+    (db.wait||[]).forEach(w => { w.fix = w.fix.map(x => x===s.id ? ns.id : x); w.flex = w.flex.map(x => x===s.id ? ns.id : x); });
+    save(); ui = {type:'slot', slotId:ns.id, date:D}; render();
+    note(`Módosítva ${md(D)}-tól: ${time}–${endTime(ns)}. A korábbi napok változatlanok maradtak.`);
+  }
+  else if(a==='done' && ui && ui.date > today()){ note('Jövőbeli alkalmat nem lehet megtartottnak jelölni.'); }
+  else if(a==='done'){ ui.done = {cid, tags:[], weight:'', note:''}; render(); }
+  else if(a==='ddetail'){
+    const s = slot(), c = db.clients.find(x=>x.id===cid), ds = doneOf(c, sessKey(s.id,cid,ui.date), ui.date);
+    if(!ds) return;
+    ui.done = {cid, edit:ds.id, tags:[...(ds.tags||[])], weight: ds.weight!=null ? String(ds.weight).replace('.',',') : '', note: ds.note||'', pay: ds.paid ? ds.paid.method : '', trial: !!ds.trial}; render();
+  }
+  else if(a==='dtag'){ readDoneForm(); const t=b.dataset.t, i=ui.done.tags.indexOf(t); if(i>=0) ui.done.tags.splice(i,1); else ui.done.tags.push(t); renderModal(); }
+  else if(a==='dpay'){ readDoneForm(); ui.done.pay = b.dataset.k; renderModal(); }
+  else if(a==='dcancel'){ if(ui.quick) ui = null; else ui.done = null; render(); }
+  else if(a==='dsave' || a==='dskip'){
+    if(a==='dsave') readDoneForm();
+    const d = ui.done, s = slot(), c = db.clients.find(x=>x.id===d.cid);
+    const det = a==='dsave' ? {tags:[...d.tags], weight:parseW(d.weight), note:d.note.trim()} : {tags:[], weight:null, note:''};
+    if(d.edit){ const x = c.sessions.find(y => y.id===d.edit); if(x){ Object.assign(x, det); if(a==='dsave' && (typeOf(c)==='trial' || x.trial)){ if(d.pay){ if(!x.paid || x.paid.method!==d.pay) x.paid = {date:today(), method:d.pay}; } else delete x.paid; } } }
+    else {
+      const key = sessKey(s.id,d.cid,ui.date);
+      if(!doneOf(c,key,ui.date)) c.sessions.push({id:uid(), date:ui.date, ...det, ref:key, ...(typeOf(c)==='trial' ? {trial:true} : {}), ...(a==='dsave' && d.pay && typeOf(c)==='trial' ? {paid:{date:ui.date, method:d.pay}} : {})});
+    }
+    const msg = d.edit ? 'Mentve' : 'Edzés rögzítve';
+    if(ui.quick) ui = null; else ui.done = null;
+    save(); render(); toast(msg);
+  }
+  else if(a==='undone'){
+    const s = slot(), c = db.clients.find(x=>x.id===cid), key = sessKey(s.id,cid,ui.date);
+    c.sessions = c.sessions.filter(x => x.ref!==key); save(); render();
+  }
+  else if(a==='skip'){
+    const s = slot(), date = ui.date;
+    ask(`${cname(cid)} lemondja az alkalmat (${md(date)}). Egyszeri lemondás, a fix hely megmarad.`, late => {
+      if(!db.skips.some(k=>k.slotId===s.id && k.clientId===cid && k.date===date)) db.skips.push({slotId:s.id, clientId:cid, date});
+      if(late) addLost(s.id, cid, date);
+      save(); render();
+    }, 'Lemondás 24 órán belül: az alkalom elveszik (levonódik)', {label:'Lemondás rögzítése'});
+  }
+  else if(a==='unskip'){
+    const s = slot(), key = sessKey(s.id,cid,ui.date), c = db.clients.find(x=>x.id===cid);
+    db.skips = db.skips.filter(k => !(k.slotId===s.id && k.clientId===cid && k.date===ui.date));
+    c.sessions = c.sessions.filter(x => !(x.ref===key && x.lost));
+    save(); render();
+  }
+  else if(a==='late'){ addLost(slot().id, cid, ui.date); save(); render(); }
+  else if(a==='unlate'){
+    const key = sessKey(slot().id,cid,ui.date), c = db.clients.find(x=>x.id===cid);
+    c.sessions = c.sessions.filter(x => !(x.ref===key && x.lost)); save(); render();
+  }
+  else if(a==='endfix'){
+    const s = slot(), date = ui.date;
+    const m = db.members.find(x => x.slotId===s.id && x.clientId===cid && x.from<=date && (!x.to || date<=x.to));
+    if(!m) return;
+    const wasSkipped = db.skips.some(k => k.slotId===s.id && k.clientId===cid && k.date===date);
+    ask(`${cname(cid)} véglegesen kikerül a fix időpontból, ettől a naptól: ${md(date)}. Az eddigi alkalmak megmaradnak.`, late => {
+      const prev = addDays(date,-1);
+      if(late && !wasSkipped) addLost(s.id, cid, date);
+      if(prev < m.from) db.members = db.members.filter(x => x.id!==m.id); else m.to = prev;
+      db.skips = db.skips.filter(k => !(k.slotId===s.id && k.clientId===cid && k.date>=date));
+      save(); render();
+    }, wasSkipped ? null : 'A mostani alkalmat 24 órán belül mondta le: elveszik (levonódik)', {label:'Kivétel a fix helyről', danger:true});
+  }
+  else if(a==='rmextra'){
+    const s = slot();
+    db.extras = db.extras.filter(x => !(x.slotId===s.id && x.clientId===cid && x.date===ui.date)); save(); render();
+  }
+  else if(a==='addone' || a==='addfix'){
+    const s = slot(), c = document.getElementById('f-cl').value; if(!s || !c) return;
+    tryPlace(a==='addfix' ? 'fix' : 'once', s, ui.date, c);
+  }
+});
+
+async function exportFile(raw){
+  const now = Date.now(), d = today(), t = new Date(), stamp = d+' '+pad(t.getHours())+'-'+pad(t.getMinutes());
+  const snap = Object.assign({}, db, {lastExport: now, bkSess: sessTotal()});
+  const name = brandFile()+' mentés '+stamp+(raw ? ' frissítés előtt' : '')+'.json';
+  const body = typeof raw==='string' ? raw : JSON.stringify(snap,null,1);
+  const blob = new Blob([body], {type:'application/json'});
+  const file = new File([blob], name, {type:'application/json'});
+  const done = () => { db.lastExport = now; db.bkSess = snap.bkSess; try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} render(); };
+  const download = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 20000);
+    done(); note('A mentésfájl letöltődött a telefonra (Letöltések mappa, „'+name+'"). Onnan küldd el vagy másold biztonságos helyre (Drive, e-mail).');
+  };
+  let canShare = false;
+  try{ canShare = !!(navigator.canShare && navigator.share && navigator.canShare({files:[file]})); }catch(e){}
+  if(canShare){
+    try{ await navigator.share({files:[file], title:brandFile()+' biztonsági mentés '+stamp, text:brandFile()+' biztonsági mentés '+stamp}); done(); return; }
+    catch(e){ if(e && e.name==='AbortError') return; /* megszakítva: nem számít mentésnek */ }
+  }
+  try{ download(); }catch(e){ note('A mentés nem sikerült: '+(e && e.message || e)); }
+}
+function importFile(ev){
+  const inp = ev.target, f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    inp.value = '';
+    let d;
+    try{ d = JSON.parse(r.result); if(!d || typeof d!=='object' || !Array.isArray(d.clients)) throw 0; }
+    catch(e){ return note('Ez nem érvényes mentésfájl.'); }
+    const when = (typeof d.lastExport==='number' && isFinite(d.lastExport)) ? ' (mentve: '+md(iso(new Date(d.lastExport)))+')' : '';
+    ask(`Visszatöltés: ${d.clients.length} vendég${when}. Felülírja a jelenlegi adatokat (${db.clients.filter(c=>!c.anon).length} vendég). Folytatod?`, () => {
+      const doIt = () => {
+        const keepBrand = db.cfg.brand, hadBrand = !!(d.cfg && d.cfg.brand);
+        db = normalize(d); if(!hadBrand) db.cfg.brand = keepBrand;
+        db.lastExport = db.lastExport || Date.now(); db.bkSess = sessTotal(); save(); applyBrand(); view='list'; tab='clients'; render();
+        choose(`Visszatöltve: ${db.clients.filter(c=>!c.anon).length} vendég. Ha rossz fájlt választottál, visszavonhatod (később a Beállításokban is).`, [{label:'Rendben', ok:true}, {label:'Visszavonás', f:undoImport}]);
+      };
+      let kept = false;
+      try{ localStorage.setItem(PREV, JSON.stringify({ts:Date.now(), raw:JSON.stringify(db)})); kept = true; }catch(e){}
+      if(kept) return doIt();
+      choose('Nincs elég hely a jelenlegi adat félretételére, így a visszatöltés nem lesz visszavonható. Előbb mentsd fájlba a jelenlegi adatot.',
+        [{label:'Mentés fájlba most', ok:true, f:() => exportFile()}, {label:'Mégis felülírom', cls:'del', f:doIt}, {label:'Mégse'}]);
+    }, null, {label:'Visszatöltés'});
+  };
+  r.readAsText(f);
+}
+const PREV = KEY+'-prev';
+function prevImport(){
+  try{ const p = JSON.parse(localStorage.getItem(PREV)); if(p && typeof p.ts==='number' && typeof p.raw==='string') return p; }catch(e){}
+  return null;
+}
+function undoImport(){
+  const p = prevImport(); if(!p) return note('Nincs visszavonható visszatöltés.');
+  ask(`Visszaállítod a visszatöltés előtti állapotot (${md(iso(new Date(p.ts)))})? A visszatöltött adat elvész.`, () => {
+    let d; try{ d = JSON.parse(p.raw); }catch(e){ d = null; }
+    if(!d || !Array.isArray(d.clients)) return note('A félretett állapot sérült, nem állítható vissza.');
+    db = normalize(d); save(); try{ localStorage.removeItem(PREV); }catch(e){}
+    applyBrand(); view='list'; tab='clients'; render(); note('Visszaállítva a visszatöltés előtti állapot.');
+  }, null, {label:'Visszaállítás'});
+}
+
+/* saját megjelenés: név, alcím, logó, színvilág */
+function brandHd(){
+  const b = db.cfg.brand;
+  return `<div class="logo">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : ''}<div class="lt"><div class="ln">${esc(b.name || BRAND_DEF)}</div>${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</div></div>`;
+}
+const brandFile = () => (db.cfg.brand.name || BRAND_DEF).replace(/[\\/:*?"<>|#%\u0000-\u001f]/g,'').trim() || BRAND_DEF;
+function applyBrand(){
+  const b = db.cfg.brand;
+  let st = document.getElementById('brandcss');
+  if(!st){ st = document.createElement('style'); st.id = 'brandcss'; document.head.appendChild(st); }
+  const L = themeVars(b.color,false), D = themeVars(b.color,true);
+  const mode = db.cfg.mode, dark = mode==='dark' || (mode!=='light' && typeof matchMedia==='function' && matchMedia('(prefers-color-scheme: dark)').matches);
+  st.textContent = `:root{color-scheme:light;${themeCss(L)}}:root.dk{color-scheme:dark;${themeCss(D)}}`;
+  const de = document.documentElement; if(de && de.classList) de.classList.toggle('dk', dark);
+  const tc = document.querySelector('meta[name="theme-color"]'); if(tc) tc.content = dark ? D.meta : L.meta;
+  document.title = b.name || BRAND_DEF;
+  const mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(mt) mt.content = b.name || BRAND_DEF;
+}
+function brandLogo(ev){
+  const inp = ev.target, f = inp.files[0]; inp.value = ''; if(!f) return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)) return note('Csak PNG, JPG vagy WebP képet tölthetsz fel.');
+  if(f.size > 8*1024*1024) return note('A kép túl nagy (legfeljebb 8 MB).');
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 256/Math.max(img.width, img.height)), w = Math.max(1,Math.round(img.width*k)), h = Math.max(1,Math.round(img.height*k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      let url = cv.toDataURL('image/png'); if(url.length >= 400000) url = cv.toDataURL('image/jpeg', .85);
+      if(url.length >= 400000 || !LOGO_RE.test(url)) return note('A logót nem sikerült feldolgozni. Próbálj kisebb képet.');
+      db.cfg.brand.logo = url; save(); render(); toast('Logó mentve');
+    };
+    img.onerror = () => note('Ezt a képet nem sikerült megnyitni.');
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+/* telepítés: böngészőfülben a telefon idővel törölheti az adatot */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
+function installWarn(){
+  if(standalone() || !/^https?:$/.test(location.protocol)) return '';
+  const how = isIOS ? 'Safari: Megosztás gomb → „Főképernyőhöz adás”.' : 'Chrome: ⋮ menü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”.';
+  const move = isIOS && db.clients.length ? ' iPhone-on a telepített app külön tárhelyet kap: előbb készíts mentést fájlba, és a telepített appban töltsd vissza.' : '';
+  return `<div class="warn"><b>Telepítsd az appot a kezdőképernyőre.</b> Böngészőből megnyitva a telefon idővel törölheti az adatokat${isIOS ? ' (iPhone-on akár 7 nap használatlanság után)' : ''}. ${how} Utána mindig az ikonjáról nyisd meg.${move}</div>`;
+}
+
+if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(()=>{}); }
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+applyBrand();
+if(!db.cfg.setupDone){ const b = db.cfg.brand; ui = {type:'setup', step:1, name:b.name, sub:b.sub, color:b.color, size:String(PACK), pack:'', single:'', days:''}; }
+render();
+if(window.matchMedia){ const mq = matchMedia('(prefers-color-scheme: dark)'); if(mq && mq.addEventListener) mq.addEventListener('change', () => { if(db.cfg.mode==='auto') applyBrand(); }); }
+if(updRaw && db.clients.length) ask(`Az app frissült (verzió ${VERSION}). Mented a frissítés előtti adatokat egy fájlba? Ha a frissítéssel gond lenne, ebből visszaállítható.`, () => exportFile(updRaw), null, {label:'Mentés most'});
+else checkBackup();
+</script>
+</body>
+</html>
