@@ -21,6 +21,8 @@
 html{scroll-padding:88px 0 160px}
 body{margin:0;background:var(--bgfill,var(--bg));background-attachment:fixed;color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;background:var(--hdbg,#000);color:var(--hdtx,#fff);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid var(--hdline,transparent);padding:calc(12px + env(safe-area-inset-top)) max(16px,calc((100% - 528px)/2)) 12px;display:flex;align-items:center;gap:12px;z-index:5}
+header .gear{margin-left:auto;padding:var(--sp-2);min-width:44px;display:grid;place-items:center}
+header .gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 header .icon{background:var(--hdbtn,#1c1c1c);color:inherit;border-color:var(--hdbtnbd,rgba(255,255,255,.22))}
 .logo{flex:1;display:flex;align-items:center;gap:12px;min-width:0;color:inherit}
 .logo img{width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:8px}
@@ -42,6 +44,7 @@ header .icon{background:var(--hdbtn,#1c1c1c);color:inherit;border-color:var(--hd
 .brlogo img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#000}
 .ptl{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.3px;margin:var(--sp-1) 0 var(--sp-3);color:var(--head,var(--ink))}
 header h1{font-size:20px;margin:0;flex:1}
+@media (max-width:360px){header{gap:var(--sp-2);padding-left:12px;padding-right:12px}header h1{font-size:16px;min-width:0}header .icon{padding-left:10px;padding-right:10px}}
 main{overflow-x:clip;padding:var(--sp-3) var(--sp-4);max-width:560px;margin:0 auto}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform var(--dur-2) var(--ease-out),background-color var(--dur-2) ease-out,color var(--dur-2) ease-out}
 a{color:var(--link,var(--acc))}
@@ -112,7 +115,7 @@ main[class*=go-]>:nth-child(2){animation-delay:40ms}main[class*=go-]>:nth-child(
 .tabs svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .chev{color:var(--mut);font-weight:400;padding-left:var(--sp-1)}
 .empty .ei{display:block;width:40px;height:40px;margin:0 auto var(--sp-3);fill:none;stroke:var(--link,var(--acc));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.empty .big,.empty .icon{margin-top:var(--sp-4)}
+.empty>button{display:block;margin:var(--sp-4) auto 0}
 .stepn{font-size:var(--fs-xs);font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:0 0 var(--sp-2)}
 h1,h2,.ptl{text-wrap:balance}
 .cg-c,.sess .w,.stat b{font-variant-numeric:tabular-nums}
@@ -259,7 +262,7 @@ svg{width:100%;height:auto;display:block}
 
 <script>
 const PACK = 10;
-const VERSION = '2.10 · 2026.12.05.';
+const VERSION = '2.11 · 2026.12.05.';
 const capN = () => (db && db.cfg && db.cfg.cap) || 3;
 const TAGS = ['mell','hát','bicepsz','tricepsz','váll','láb','fenék','has','core','kardió','egyéb'];
 const DOW = ['Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat','Vasárnap'];
@@ -1039,9 +1042,9 @@ function tryPlace(kind, sl, date, cid, after){
 const waitLabs = ids => slotsSorted().filter(sl => ids.includes(sl.id)).map(slotLabel).join(', ');
 const telLink = c => c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>` : '';
 function renderWait(hd, app, fab){
-  hd.innerHTML = `<h1>Várólista</h1>`;
+  hd.innerHTML = `<h1>Várólista</h1>${gearBtn()}`;
   let h = '';
-  if(!db.slots.length) h += emptyBox('cal', 'Még nincs időpont.', 'A várólista a Naptár időpontjaihoz kapcsolódik.', '<button class="icon" data-a="tab" data-t="cal">Naptár megnyitása</button>');
+  if(!db.slots.length) h += emptyBox('cal', 'Előbb vegyél fel időpontot a Naptárban.', 'A várólistára olyan vendéget írhatsz, aki egy foglalt időpontodra vár.', '<button class="icon" data-a="tab" data-t="cal">Naptár megnyitása</button>');
   else if(!db.wait.length) h += emptyBox('wait', 'Nincs senki a várólistán.', 'Ide kerül, aki fix időpontra vár. Ha felszabadul egy hely, az app jelzi, kit hívhatsz.');
   h += [...db.wait].sort((a,b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id)).map(w => {
     const c = db.clients.find(x => x.id===w.clientId);
@@ -1068,7 +1071,8 @@ function render(){
   const hd = document.getElementById('hd'), app = document.getElementById('app'), fab = document.getElementById('fabwrap');
   fab.innerHTML = '';
   renderTabs();
-  if(tab === 'cal') renderCal(hd, app, fab);
+  if(view === 'settings') renderClients(hd, app, fab);
+  else if(tab === 'cal') renderCal(hd, app, fab);
   else if(tab === 'wait') renderWait(hd, app, fab);
   else if(tab === 'rev') renderRev(hd, app, fab);
   else renderClients(hd, app, fab);
@@ -1093,13 +1097,15 @@ function renderTabs(){   /* built once, so the active pill can slide between tab
 
 /* empty state: icon + one line of what goes here + optional single action */
 const emptyBox = (tabKey, title, text, action) => `<div class="empty"><svg class="ei" viewBox="0 0 24 24" aria-hidden="true">${TABS.find(t => t[0]===tabKey)[2]}</svg><b>${title}</b>${text ? '<br>'+text : ''}${action || ''}</div>`;
+/* settings are reached the same way from every tab: a gear at the right end of the header */
+const gearBtn = () => `<button class="icon gear" data-a="settings" aria-label="Beállítások"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`;
 /* colour theme picker: settings and setup wizard; each card is a tiny preview of the themed app */
 const palPreview = k => { const v = themeVars(k,false); return `<i class="pv" style="background:${v.bg};border-color:${v.line}"><b style="background:${v.hdbg}"></b><u style="background:${v.card};border-color:${v.line}"><s style="background:${v.acc2}"></s></u><em style="background:${v.acc}"></em><q style="background:${v.tabbg}"></q></i>`; };
 const palPicker = (sel, act) => `<div class="pals" role="radiogroup" aria-label="Színvilág">${Object.keys(PAL).map(k => `<button type="button" class="pal ${sel===k?'on':''}" role="radio" aria-checked="${sel===k}" data-a="${act}" data-k="${k}">${palPreview(k)}<span>${esc(PAL[k][0])}</span></button>`).join('')}</div>`;
 
 function renderClients(hd, app, fab){
   if(view === 'list'){
-    hd.innerHTML = `${brandHd()}<button class="icon" data-a="settings">⚙︎ Beállítások</button>`;
+    hd.innerHTML = brandHd() + gearBtn();
     let h = `<h1 class="ptl">Vendégek</h1>` + installWarn() + backupWarn();
     if(!activeClients().length) h += emptyBox('clients', 'Még nincs vendég.', 'Vedd fel az elsőt lent: név, bérlet vagy 1 alkalom. A fix időpontot utána a Naptárban adod meg.');
     const so = db.sort || {by:'name', dir:'asc'};
@@ -1199,7 +1205,7 @@ function renderCal(hd, app, fab){
   if(!calWeek) calWeek = mondayOf(today());
   const t = today();
   hd.innerHTML = `<button class="icon" data-a="wk" data-n="-1" aria-label="Előző hét">‹</button><h1 style="text-align:center;font-size:14px">${md(calWeek)}–${md(addDays(calWeek,6))}</h1>
-    <button class="icon" data-a="wk" data-n="0">Ma</button><button class="icon" data-a="wk" data-n="1" aria-label="Következő hét">›</button>`;
+    <button class="icon" data-a="wk" data-n="0">Ma</button><button class="icon" data-a="wk" data-n="1" aria-label="Következő hét">›</button>${gearBtn()}`;
   const wkDays = [0,1,2,3,4,5,6].map(i => addDays(calWeek,i));
   const wkSlots = db.slots.filter(s => wkDays.some(d => s.dow===dowOf(d) && live(s,d)));
   const times = [...new Set(wkSlots.map(s => s.time))].sort();
@@ -1247,7 +1253,7 @@ function renderRev(hd, app, fab){
   if(!revMonth) revMonth = cur;
   const earliest = db.clients.flatMap(c => c.sessions.map(x => x.date.slice(0,7))).concat([cur]).sort()[0];
   hd.innerHTML = `<button class="icon" data-a="rm" data-n="-1" aria-label="Előző hónap" ${revMonth<=earliest?'disabled':''}>‹</button><h1 style="text-align:center">${monthLabel(revMonth)}</h1>
-    <button class="icon" data-a="rm" data-n="0">Most</button><button class="icon" data-a="rm" data-n="1" aria-label="Következő hónap" ${revMonth>=nxt?'disabled':''}>›</button>`;
+    <button class="icon" data-a="rm" data-n="0">Most</button><button class="icon" data-a="rm" data-n="1" aria-label="Következő hónap" ${revMonth>=nxt?'disabled':''}>›</button>${gearBtn()}`;
   if(!db.prices.length){
     app.innerHTML = `<div class="card"><b>Add meg az árakat</b><div class="sub" style="margin:8px 0 12px">A bevétel tervezéséhez kell a bérlet alkalomszáma és ára, valamint az 1 alkalom ára. Egy edzés a bérlet arányos részét éri.</div><button class="big" data-a="editprice">Árak megadása</button></div>`;
     return;
@@ -1584,7 +1590,7 @@ document.addEventListener('click', e => {
   const cur = () => db.clients.find(x => x.id === view);
   const slot = () => ui && db.slots.find(s => s.id===ui.slotId);
 
-  if(a==='tab'){ tab=b.dataset.t; ui=null; render(); window.scrollTo(0,0); }
+  if(a==='tab'){ if(view==='settings' || b.dataset.t===tab){ view='list'; openSec={}; } tab=b.dataset.t; ui=null; render(); window.scrollTo(0,0); }
   else if(a==='settings'){ view='settings'; render(); window.scrollTo(0,0); }
   else if(a==='back'){ view='list'; openSec={}; render(); window.scrollTo(0,0); }
   else if(a==='open'){ view=id; openSec={}; wSel=null; render(); window.scrollTo(0,0); }
